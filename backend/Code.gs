@@ -101,7 +101,7 @@ function handle(req) {
     case 'save': return saveService(sub, req.service || {});
     case 'toggle': return toggle(sub, req.id, !!req.on);
     case 'refresh': return refreshUser(sub, req.id);
-    case 'import': return importLocal(sub, req.services || []);
+    case 'import': return importLocal(sub, req.services || [], req.overwrite || []);
     case 'logout': props().deleteProperty('s_' + req.session); return { ok: true };
     case 'deleteMe': return deleteMe(sub);
   }
@@ -263,9 +263,11 @@ function toggle(sub, id, on) {
 
 /**
  * App 第一次登入時上傳手機上的設定：只補帳號裡「還沒設定過」的服務（跟預設一樣的才會被取代），
- * 金鑰只在帳號裡還沒有金鑰時才存。帳號裡已經有的設定一律為主，不會被覆蓋。
+ * 金鑰只在帳號裡還沒有金鑰時才存。帳號裡已經有的設定為主，不會被覆蓋；
+ * 例外：overwrite 列出的服務是使用者在 App 選了「用手機的」，就整格（含金鑰）改用手機的。
  */
-function importLocal(sub, list) {
+function importLocal(sub, list, overwrite) {
+  const force = (Array.isArray(overwrite) ? overwrite : []).map(Number);
   withLock(function () {
     const cfg = getCfg(sub);
     const def = catalog();
@@ -275,7 +277,8 @@ function importLocal(sub, list) {
       const slot = cfg.slots[id];
       if (!slot || TYPES.indexOf(s.t) < 0) return;
       const untouched = FIELDS.every(function (f) { return JSON.stringify(slot[f]) === JSON.stringify(def[id][f]); });
-      if (untouched) {
+      const useLocal = force.indexOf(id) >= 0;
+      if (untouched || useLocal) {
         if (slot.t !== s.t) delete res[id];
         slot.t = s.t;
         if (s.n !== undefined) slot.n = String(s.n).trim().slice(0, 30);
@@ -286,7 +289,10 @@ function importLocal(sub, list) {
         if (s.m2) slot.m2 = cleanRow(s.m2);
         if (s.e !== undefined) slot.e = !!s.e;
       }
-      if (!slot.k && s.key && String(s.key).trim() && slot.t === s.t) slot.k = enc(String(s.key).trim().slice(0, 500));
+      if ((!slot.k || useLocal) && s.key && String(s.key).trim() && slot.t === s.t) {
+        slot.k = enc(String(s.key).trim().slice(0, 500));
+        if (useLocal) delete res[id];
+      }
       if (slot.t === 'MANUAL') { rollOver(slot.m1); rollOver(slot.m2); res[id] = manualResult(slot); }
     });
     setCfg(sub, cfg);
