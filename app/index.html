@@ -292,7 +292,8 @@ function toast(msg) {
 }
 
 // ===================== 登入 =====================
-const REDIRECT = 'https://isaiahovercomer.github.io/ai-quota-dashboard-site/app/';
+// 登入回來的網址跟著目前網站走（GitHub Pages 或 Cloudflare Pages ai-quota-dashboard-site.pages.dev）；新網址要先加到 Google OAuth 用戶端的「已授權的重新導向 URI」
+const REDIRECT = location.origin + location.pathname.replace(/[^/]*$/, '');
 function showLogin() {
   document.getElementById('appView').classList.add('hidden');
   document.getElementById('loginView').classList.remove('hidden');
