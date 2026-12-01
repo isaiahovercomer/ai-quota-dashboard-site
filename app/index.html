@@ -272,7 +272,7 @@ async function api(action, data = {}) {
   const res = await fetch(CONFIG.api, { method: 'POST', body: JSON.stringify(Object.assign({ action, session }, data)) });
   const j = await res.json();
   if (!j.ok) {
-    if (j.error === 'SESSION_EXPIRED') { signOutLocal(); throw new Error('登入已過期，請重新登入'); }
+    if (j.error === 'SESSION_EXPIRED') { if (action !== 'deleteMe') signOutLocal(); throw new Error('登入已過期，請重新登入'); }
     throw new Error(friendlyErr(j.error));
   }
   return j;
@@ -335,8 +335,7 @@ function signOutLocal() {
 async function logout() { try { await api('logout'); } catch (_) {} signOutLocal(); }
 async function deleteMe() {
   if (!confirm('確定要刪除你在這個服務的所有資料（設定、金鑰、查詢結果、登入狀態）嗎？無法復原。')) return;
-  try { await api('deleteMe'); toast('已刪除你的資料'); } catch (e) { toast(e.message); }
-  signOutLocal();
+  try { await api('deleteMe'); toast('已刪除你的資料'); signOutLocal(); } catch (e) { toast('刪除失敗，請重試：' + e.message); }
 }
 
 // ===================== 主畫面 =====================
@@ -344,6 +343,7 @@ function showApp() {
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('appView').classList.remove('hidden');
   setupInstall();
+  startUpdates();
 }
 let busy = false;
 function render() {
@@ -360,7 +360,7 @@ function render() {
     else if (r) detail = buildCard(s, r, now).row1;
     else if (NEEDS_KEY.includes(s.t) && !s.hasKey) detail = '尚未設定金鑰';
     return `<div class="svc">
-      <button class="chk ${s.e ? 'on' : ''}" aria-label="顯示 ${esc(s.n)}" onclick="toggle(${s.id})"></button>
+      <button class="chk ${s.e ? 'on' : ''}" aria-label="顯示 ${esc(s.n || TYPES[s.t].title)}" aria-pressed="${!!s.e}" onclick="toggle(${s.id})"></button>
       <button class="grow row" style="text-align:left" onclick="openEdit(${s.id})">
         <div class="grow"><div class="nm" style="color:${s.e ? 'var(--t)' : '#C4CBD6'}">${esc(s.n || TYPES[s.t].title)}</div>
         <div class="ds ${r?.error ? 'err' : ''}">${esc(TYPES[s.t].title + (detail ? ' · ' + detail : ''))}</div></div>
@@ -376,12 +376,22 @@ async function refreshAll() {
   try { applyState(await api('refresh')); } catch (e) { toast(e.message); }
   busy = false; document.getElementById('refreshBtn').classList.remove('spin'); render();
 }
+const toggling = new Set();
 async function toggle(id) {
-  const s = S.slots[id]; s.e = !s.e; render();
+  if (toggling.size) return;
+  toggling.add(id);
+  const s = S.slots[id], previous = s.e, wanted = !previous;
+  s.e = wanted; render();
   try {
-    applyState(await api('toggle', { id, on: s.e }));
-    if (s.e && !S.results[id] && s.t !== 'MANUAL') applyState(await api('refresh', { id }));
-  } catch (e) { toast(e.message); }
+    applyState(await api('toggle', { id, on: wanted }));
+  } catch (e) {
+    if (S) { S.slots[id].e = previous; render(); } toast('同步失敗，請重試：' + e.message);
+    toggling.delete(id); return;
+  }
+  toggling.delete(id);
+  if (wanted && !S.results[id] && S.slots[id].t !== 'MANUAL') {
+    try { applyState(await api('refresh', { id })); } catch (e) { toast(e.message); }
+  }
 }
 async function reloadState() { if (session || DEMO) try { applyState(await api('state')); } catch (_) {} }
 
@@ -437,18 +447,18 @@ function drawEdit() {
   document.getElementById('eTitle').textContent = E.n || '設定服務';
   const preview = cardHTML(buildCard(S.slots[E.id], S.results[E.id]), null);
   let h = `<div class="card row" style="margin-top:8px"><div class="grow"><b style="font-size:16px">顯示在主畫面上</b><div class="sub" style="font-size:12.5px">勾選後出現在「我的額度」</div></div>
-      <button class="switch ${E.e ? 'on' : ''}" aria-label="顯示" onclick="E.e=!E.e;drawEdit()"></button></div>
+      <button class="switch ${E.e ? 'on' : ''}" aria-label="顯示" aria-pressed="${!!E.e}" onclick="E.e=!E.e;drawEdit()"></button></div>
     <div class="label" style="margin-top:16px">卡片預覽</div><div style="margin-top:8px">${preview}</div>
     ${E.result ? `<div class="result ${E.result.ok ? 'ok' : 'bad'}">${esc(E.result.msg)}</div>` : ''}
     <div class="card"><div class="label">資料來源</div>
-      ${Object.keys(TYPES).map((k) => `<button class="opt ${k === t ? 'on' : ''}" onclick="E.t='${k}';E.result=null;drawEdit()"><span class="dot"></span><div><b>${TYPES[k].title}</b><span>${TYPES[k].sub}</span></div></button>`).join('')}
+      ${Object.keys(TYPES).map((k) => `<button class="opt ${k === t ? 'on' : ''}" onclick="if(E.t!=='${k}'){E.key='';E.hasKey=false;E.clearKey=true} E.t='${k}';E.result=null;drawEdit()"><span class="dot"></span><div><b>${TYPES[k].title}</b><span>${TYPES[k].sub}</span></div></button>`).join('')}
     </div>
     <div class="card"><div class="label">顯示名稱</div>${field('名稱', 'n', E.n)}</div>`;
   if (NEEDS_KEY.includes(t) || t === 'JSON_URL') {
     h += `<div class="card"><div class="label">${t === 'JSON_URL' ? '網址' : '金鑰'}</div>`;
     if (t === 'JSON_URL') h += field('JSON 網址', 'u', E.u, { mode: 'url', ph: 'https://…' });
     const keyLabel = t === 'JSON_URL' ? 'Bearer token（選填）' : T.key;
-    h += field(keyLabel, 'key', '', { type: 'password', ph: E.hasKey && !E.clearKey ? `已設定 ${E.keyHint}，留空不變更` : '貼上金鑰' });
+    h += field(keyLabel, 'key', E.key, { type: 'password', ph: E.hasKey && !E.clearKey ? `已設定 ${E.keyHint}，留空不變更` : '貼上金鑰' });
     if (E.hasKey && !E.clearKey) h += `<button class="btn text" style="color:#FF8A9E" onclick="E.clearKey=true;drawEdit()">清除已儲存的金鑰</button>`;
     if (t === 'XAI_BALANCE') h += field('Team ID', 'a', E.a, { hint: '在 console.x.ai 的 Settings 可以看到' });
     if (t !== 'JSON_URL') h += field(T.bal ? '滿額基準（選填）' : '每月預算（美元）', 'b', E.b || '', { mode: 'decimal',
@@ -463,7 +473,7 @@ function drawEdit() {
       h += `<div class="mrow"><b>${title}</b>
         <div class="two">${field('名稱（週／段）', m + '.l', r.l)}${field('百分比 %', m + '.p', r.p, { mode: 'decimal' })}</div>
         <div class="seg"><button class="${r.r ? 'on' : ''}" onclick="E.${m}.r=true;drawEdit()">數字是「剩餘」</button><button class="${!r.r ? 'on' : ''}" onclick="E.${m}.r=false;drawEdit()">數字是「已用」</button></div>
-        <div class="label" style="margin-top:14px">什麼時候重置</div>
+        <div class="label" style="margin-top:14px">甚麼時候重置</div>
         <div class="seg" style="grid-template-columns:1fr 1fr 1fr">
           ${[['cd', '幾天幾小時後'], ['week', '每週固定時間'], ['day', '每天固定時間']].map(([k, t]) =>
             `<button class="${E[tk].mode === k ? 'on' : ''}" onclick="E.${tk}.mode='${k}';drawEdit()">${t}</button>`).join('')}
@@ -511,6 +521,10 @@ async function saveEdit(test) {
   const svc = { id: E.id, t: E.t, n: E.n, a: E.a, b: Number(E.b) || 0, u: E.u, e: E.e,
     m1: rowOut(E.m1, E.t1, E.t1o), m2: rowOut(E.m2, E.t2, E.t2o) };
   if (E.key.trim()) svc.key = E.key.trim(); else if (E.clearKey) svc.clearKey = true;
+  if (svc.key || (E.t === 'JSON_URL' && E.hasKey && !E.clearKey && E.u !== S.slots[E.id].u)) {
+    const destinations = { OPENAI_COST: 'https://api.openai.com', ANTHROPIC_COST: 'https://api.anthropic.com', DEEPSEEK_BALANCE: 'https://api.deepseek.com', XAI_BALANCE: 'https://management-api.x.ai', KIMI_BALANCE: 'https://api.moonshot.ai、https://api.moonshot.cn', OPENROUTER_CREDITS: 'https://openrouter.ai', JSON_URL: E.u };
+    if (!confirm('金鑰將用於向以下網址查詢（包含背景自動查詢）：\n' + destinations[E.t] + '\n確認繼續？')) return;
+  }
   try {
     applyState(await api('save', { service: svc }));
     if (!test) return closeEdit();
@@ -578,6 +592,14 @@ async function demoApi(action, d) {
 function demoLogin() { applyState({ ok: true, ...demoState() }); showApp(); }
 
 // ===================== 啟動 =====================
+let updatesStarted = false;
+function startUpdates() {
+  if (updatesStarted) return;
+  updatesStarted = true;
+  setInterval(() => { if (!document.hidden) reloadState(); }, 5 * 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) reloadState(); });
+  setInterval(render, 60000);
+}
 (function start() {
   if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
   const p = new URLSearchParams(location.search);
@@ -593,9 +615,6 @@ function demoLogin() { applyState({ ok: true, ...demoState() }); showApp(); }
   if (cached) { S = JSON.parse(cached); render(); }
   showApp();
   reloadState();
-  setInterval(() => { if (!document.hidden) reloadState(); }, 5 * 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) reloadState(); });
-  setInterval(render, 60000); // 倒數每分鐘更新
 })();
 </script>
 </body>
