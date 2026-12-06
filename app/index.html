@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AI額度">
+<script src="locale.js"></script>
+<script src="i18n.js"></script>
 <style>
 :root{--bg:#0F141E;--s:#1A2230;--s2:#232C3B;--stroke:#2E3A4F;--t:#E8ECF3;--sub:#9AA6B8;--a:#3DDC97;--o:#FFB547;--r:#FF5C7A;--gray:#AEB6C4;--blue:#9AA8FF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -112,9 +114,12 @@ button:disabled{cursor:not-allowed;opacity:.55}
 @media(max-width:480px){.wrap{padding:18px 16px 32px}.sheet .bottom{flex-direction:column}.sheet .bottom .btn{max-width:none;flex:auto!important}.two{grid-template-columns:1fr}.q{min-width:0}.svc .ds{white-space:normal;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+ .lang-toggle{min-width:54px;min-height:44px;border:1px solid var(--stroke);border-radius:12px;background:var(--s);color:var(--t);font-weight:600}
+.language-bar{max-width:760px;margin:auto;padding:8px 18px 0;text-align:right}
 </style>
 </head>
 <body>
+<div class="language-bar"><button class="lang-toggle" type="button" aria-label="切換語言 / Switch language">中／EN</button></div>
 
 <!-- 登入 -->
 <section id="loginView" class="login hidden">
@@ -180,6 +185,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <svg viewBox="0 0 24 24"><path fill="#E8ECF3" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
     </button>
     <div class="grow"><b id="eTitle" style="font-size:19px"></b><div class="sub" style="font-size:12.5px">設定資料來源與顯示方式</div></div>
+    <button class="lang-toggle" type="button" aria-label="切換語言 / Switch language">中／EN</button>
   </div>
   <div class="body" id="eBody"></div>
   <div class="bottom">
@@ -244,8 +250,8 @@ function compact(r, now) {
 function nextMonthUTC(now) { const d = new Date(now); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); }
 
 function buildCard(s, res, now = Date.now()) {
-  const name = s.n || TYPES[s.t].title;
-  const m = { title: name, tag: tagOf(s.t), row1: '尚未取得資料', c1: 'gray', bar: null, barTone: 'green', row2: '', c2: 'gray' };
+  const name = s.n || AQI18n.translate(TYPES[s.t].title);
+  const m = { title: name, tag: AQI18n.translate(tagOf(s.t)), row1: '尚未取得資料', c1: 'gray', bar: null, barTone: 'green', row2: '', c2: 'gray' };
   if (!res) { m.row2 = (NEEDS_KEY.includes(s.t) && !s.hasKey) ? '點這裏設定金鑰' : '按 ↻ 立即更新'; return m; }
   if (res.error) m.title = name + ' ⚠';
   if (res.balance !== undefined && res.balance !== null) {
@@ -356,7 +362,7 @@ function signOutLocal() {
 }
 async function logout() { try { await api('logout'); } catch (_) {} signOutLocal(); }
 async function deleteMe() {
-  if (!confirm('確定要刪除你在這個服務的所有資料（設定、金鑰、查詢結果、登入狀態）嗎？無法復原。')) return;
+  if (!confirm(AQI18n.translate('確定要刪除你在這個服務的所有資料（設定、金鑰、查詢結果、登入狀態）嗎？無法復原。'))) return;
   try { await api('deleteMe'); toast('已刪除你的資料'); } catch (e) { toast(e.message); }
   signOutLocal();
 }
@@ -385,8 +391,8 @@ function render() {
     return `<div class="svc">
       <button class="chk ${s.e ? 'on' : ''}" aria-label="顯示 ${esc(s.n)}" aria-pressed="${s.e ? 'true' : 'false'}" onclick="toggle(${s.id})"></button>
       <button class="grow row" style="text-align:left" onclick="openEdit(${s.id})">
-        <div class="grow"><div class="nm" style="color:${s.e ? 'var(--t)' : '#C4CBD6'}">${esc(s.n || TYPES[s.t].title)}</div>
-        <div class="ds ${r?.error ? 'err' : ''}">${esc(TYPES[s.t].title + (detail ? ' · ' + detail : ''))}</div></div>
+        <div class="grow"><div class="nm" style="color:${s.e ? 'var(--t)' : '#C4CBD6'}">${esc(s.n || AQI18n.translate(TYPES[s.t].title))}</div>
+        <div class="ds ${r?.error ? 'err' : ''}">${esc(AQI18n.translate(TYPES[s.t].title) + (detail ? ' · ' + AQI18n.translate(detail) : ''))}</div></div>
         <span class="chev">›</span></button></div>`;
   }).join('');
   const t = S.lastRefresh ? new Date(S.lastRefresh).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
@@ -486,7 +492,7 @@ function drawEdit() {
       h += `<div class="mrow"><b>${title}</b>
         <div class="two">${field('名稱（週／段）', m + '.l', r.l)}${field('百分比 %', m + '.p', r.p, { mode: 'decimal' })}</div>
         <div class="seg"><button class="${r.r ? 'on' : ''}" onclick="E.${m}.r=true;drawEdit()">數字是「剩餘」</button><button class="${!r.r ? 'on' : ''}" onclick="E.${m}.r=false;drawEdit()">數字是「已用」</button></div>
-        <div class="label" style="margin-top:14px">什麼時候重置</div>
+        <div class="label" style="margin-top:14px">甚麼時候重置</div>
         <div class="seg" style="grid-template-columns:1fr 1fr 1fr">
           ${[['cd', '幾天幾小時後'], ['week', '每週固定時間'], ['day', '每天固定時間']].map(([k, t]) =>
             `<button class="${E[tk].mode === k ? 'on' : ''}" onclick="E.${tk}.mode='${k}';drawEdit()">${t}</button>`).join('')}
@@ -573,7 +579,8 @@ async function doInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(
 // ===================== 示範模式（?demo） =====================
 function demoState() {
   const now = Date.now(), h = 3600000;
-  const mr = (l, p, r, per, at = 0) => ({ l, p, r, at, per });
+  const demoNames = { '週':'Week', '段':'Period', '每週':'Weekly', '每日':'Daily' };
+  const mr = (l, p, r, per, at = 0) => ({ l: AQLocale.current() === 'en' ? (demoNames[l] || l) : l, p, r, at, per });
   const E0 = mr('', 100, true, 0);
   const slots = [
     ['MANUAL', 'ChatGPT', mr('週', 32, true, 168, now + 134 * h), mr('5h', 58, true, 5, now + 3 * h), 1],
@@ -588,7 +595,7 @@ function demoState() {
     ['KIMI_BALANCE', 'Kimi', E0, E0, 0], ['OPENROUTER_CREDITS', 'OpenRouter', E0, E0, 1, 0, 1], ['XAI_BALANCE', 'xAI API', E0, E0, 0],
     ['MANUAL', 'Mistral', mr('每日', 100, true, 24), E0, 0], ['MANUAL', '通義千問', mr('每日', 100, true, 24), E0, 0],
     ['MANUAL', '豆包', mr('每日', 100, true, 24), E0, 0], ['MANUAL', '自訂 1', mr('週', 100, true, 168), E0, 0], ['MANUAL', '自訂 2', mr('週', 100, true, 168), E0, 0],
-  ].map((c, i) => ({ id: i, t: c[0], n: c[1], m1: c[2], m2: c[3], e: !!c[4], b: c[5] || 0, a: '', u: '', hasKey: !!c[6], keyHint: c[6] ? '…8f3a' : '' }));
+  ].map((c, i) => ({ id: i, t: c[0], n: AQLocale.current() === 'en' ? ({'通義千問':'Qwen','豆包':'Doubao','自訂 1':'Custom 1','自訂 2':'Custom 2'}[c[1]] || c[1]) : c[1], m1: c[2], m2: c[3], e: !!c[4], b: c[5] || 0, a: '', u: '', hasKey: !!c[6], keyHint: c[6] ? '…8f3a' : '' }));
   const results = {};
   slots.forEach((s) => { if (s.t === 'MANUAL') { const rows = [{ label: s.m1.l, percent: s.m1.p, remaining: s.m1.r, resetAt: s.m1.at }]; if (s.m2.l) rows.push({ label: s.m2.l, percent: s.m2.p, remaining: s.m2.r, resetAt: s.m2.at }); results[s.id] = { rows }; } });
   results[3] = { amount: 42.7, budget: 100 }; results[5] = { balance: 110, currency: 'CNY', budget: 200, available: true };
