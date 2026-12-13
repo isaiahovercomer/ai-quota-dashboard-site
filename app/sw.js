@@ -1,5 +1,5 @@
 // 離線快取：頁面本身「網路優先」（確保拿到最新版），圖示等靜態檔快取優先；後端資料一律走網路。
-const CACHE = 'aq-v8';
+const CACHE = 'aq-v9';
 const SHELL = ['./', 'index.html', 'locale.js', 'i18n.js', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
