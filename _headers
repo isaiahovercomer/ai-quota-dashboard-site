@@ -7,5 +7,20 @@
 /
   Cache-Control: no-cache
 
+/app
+  Cache-Control: no-cache
+
+/app/
+  Cache-Control: no-cache
+
 /app/sw.js
+  Cache-Control: no-cache
+
+/locale.js
+  Cache-Control: no-cache
+
+/app/locale.js
+  Cache-Control: no-cache
+
+/app/i18n.js
   Cache-Control: no-cache
