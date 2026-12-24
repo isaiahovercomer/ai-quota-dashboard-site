@@ -132,7 +132,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </button>
   <p id="cfgMissing" class="callout hidden">網站尚未完成後端設定（Google 登入用戶端 ID 或後端網址），請稍後再試。</p>
   <p class="sub" style="margin-top:26px;text-align:center"><a href="../privacy.html">隱私權政策</a> · <a href="../">支援</a></p>
-  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.2（2026/12/13） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
+  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.3（2026/12/24） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
 </section>
 
 <!-- 主畫面 -->
@@ -177,7 +177,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <div class="label">關於</div>
     <p class="sub" style="font-size:13.5px;margin:6px 0 0">• 伺服器每 15 分鐘自動查詢一次，打開時看到的就是最新數字；按右上角 ↻ 可立即更新。<br>• 金鑰加密保存在後端，只用來向各家官方 API 查詢你自己的帳戶。超過 30 天沒打開會暫停自動更新。<br>• <a href="../privacy.html">隱私權政策</a> · <a href="../">支援</a></p>
   </div>
-  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.2（2026/12/13） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
+  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.3（2026/12/24） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
 </section>
 
 <!-- 設定頁 -->
@@ -365,8 +365,8 @@ function signOutLocal() {
 async function logout() { try { await api('logout'); } catch (_) {} signOutLocal(); }
 async function deleteMe() {
   if (!confirm(AQI18n.translate('確定要刪除你在這個服務的所有資料（設定、金鑰、查詢結果、登入狀態）嗎？無法復原。'))) return;
-  try { await api('deleteMe'); toast('已刪除你的資料'); } catch (e) { toast(e.message); }
-  signOutLocal();
+  // 刪除失敗時不要登出，避免使用者誤以為資料已刪除
+  try { await api('deleteMe'); toast('已刪除你的資料'); signOutLocal(); } catch (e) { toast('刪除失敗，請重試：' + e.message); }
 }
 
 // ===================== 主畫面 =====================
@@ -374,6 +374,7 @@ function showApp() {
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('appView').classList.remove('hidden');
   setupInstall();
+  startUpdates();
 }
 let busy = false;
 let saving = false;
@@ -407,12 +408,23 @@ async function refreshAll() {
   try { applyState(await api('refresh')); } catch (e) { toast(e.message); }
   busy = false; document.getElementById('refreshBtn').disabled = false; document.getElementById('refreshBtn').classList.remove('spin'); render();
 }
+const toggling = new Set();
 async function toggle(id) {
-  const s = S.slots[id]; s.e = !s.e; render();
+  if (toggling.size) return;
+  toggling.add(id);
+  const s = S.slots[id], previous = s.e, wanted = !previous;
+  s.e = wanted; render();
   try {
-    applyState(await api('toggle', { id, on: s.e }));
-    if (s.e && !S.results[id] && s.t !== 'MANUAL') applyState(await api('refresh', { id }));
-  } catch (e) { toast(e.message); }
+    applyState(await api('toggle', { id, on: wanted }));
+  } catch (e) {
+    // 同步失敗就還原勾選，畫面不顯示沒有存到後端的狀態
+    if (S) { S.slots[id].e = previous; render(); } toast('同步失敗，請重試：' + e.message);
+    toggling.delete(id); return;
+  }
+  toggling.delete(id);
+  if (wanted && !S.results[id] && S.slots[id].t !== 'MANUAL') {
+    try { applyState(await api('refresh', { id })); } catch (e) { toast(e.message); }
+  }
 }
 async function reloadState() { if (session || DEMO) try { applyState(await api('state')); } catch (_) {} }
 
@@ -426,6 +438,14 @@ function openEdit(id) {
   E.t1 = resetDraft(s.m1); E.t2 = resetDraft(s.m2); E.t1o = { ...E.t1 }; E.t2o = { ...E.t2 };
   document.getElementById('sheet').classList.remove('hidden');
   drawEdit();
+}
+/** 切換資料來源：已儲存的金鑰不沿用到其他類型（避免送到別的網址），切回原類型才恢復。 */
+function pickType(k) {
+  if (E.t !== k) {
+    const s = S.slots[E.id], same = k === s.t;
+    E.key = ''; E.hasKey = same && s.hasKey; E.clearKey = same ? !!E.keyCleared : s.hasKey;
+  }
+  E.t = k; E.result = null; drawEdit();
 }
 function closeEdit() { document.getElementById('sheet').classList.add('hidden'); E = null; }
 const WEEK = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
@@ -468,19 +488,19 @@ function drawEdit() {
   document.getElementById('eTitle').textContent = E.n || '設定服務';
   const preview = cardHTML(buildCard(S.slots[E.id], S.results[E.id]), null);
   let h = `<div class="card row" style="margin-top:8px"><div class="grow"><b style="font-size:16px">顯示在主畫面上</b><div class="sub" style="font-size:12.5px">勾選後出現在「我的額度」</div></div>
-      <button class="switch ${E.e ? 'on' : ''}" aria-label="顯示" onclick="E.e=!E.e;drawEdit()"></button></div>
+      <button class="switch ${E.e ? 'on' : ''}" aria-label="顯示" aria-pressed="${E.e ? 'true' : 'false'}" onclick="E.e=!E.e;drawEdit()"></button></div>
     <div class="label" style="margin-top:16px">卡片預覽</div><div style="margin-top:8px">${preview}</div>
     ${E.result ? `<div class="result ${E.result.ok ? 'ok' : 'bad'}">${esc(E.result.msg)}</div>` : ''}
     <div class="card"><div class="label">資料來源</div>
-      ${Object.keys(TYPES).map((k) => `<button class="opt ${k === t ? 'on' : ''}" onclick="E.t='${k}';E.result=null;drawEdit()"><span class="dot"></span><div><b>${TYPES[k].title}</b><span>${TYPES[k].sub}</span></div></button>`).join('')}
+      ${Object.keys(TYPES).map((k) => `<button class="opt ${k === t ? 'on' : ''}" onclick="pickType('${k}')"><span class="dot"></span><div><b>${TYPES[k].title}</b><span>${TYPES[k].sub}</span></div></button>`).join('')}
     </div>
     <div class="card"><div class="label">顯示名稱</div>${field('名稱', 'n', E.n)}</div>`;
   if (NEEDS_KEY.includes(t) || t === 'JSON_URL') {
     h += `<div class="card"><div class="label">${t === 'JSON_URL' ? '網址' : '金鑰'}</div>`;
     if (t === 'JSON_URL') h += field('JSON 網址', 'u', E.u, { mode: 'url', ph: 'https://…' });
     const keyLabel = t === 'JSON_URL' ? 'Bearer token（選填）' : T.key;
-    h += field(keyLabel, 'key', '', { type: 'password', ph: E.hasKey && !E.clearKey ? `已設定 ${E.keyHint}，留空不變更` : '貼上金鑰' });
-    if (E.hasKey && !E.clearKey) h += `<button class="btn text" style="color:#FF8A9E" onclick="E.clearKey=true;drawEdit()">清除已儲存的金鑰</button>`;
+    h += field(keyLabel, 'key', E.key, { type: 'password', ph: E.hasKey && !E.clearKey ? `已設定 ${E.keyHint}，留空不變更` : '貼上金鑰' });
+    if (E.hasKey && !E.clearKey) h += `<button class="btn text" style="color:#FF8A9E" onclick="E.clearKey=true;E.keyCleared=true;drawEdit()">清除已儲存的金鑰</button>`;
     if (t === 'XAI_BALANCE') h += field('Team ID', 'a', E.a, { hint: '在 console.x.ai 的 Settings 可以看到' });
     if (t !== 'JSON_URL') h += field(T.bal ? '滿額基準（選填）' : '每月預算（美元）', 'b', E.b || '', { mode: 'decimal',
       hint: t === 'OPENROUTER_CREDITS' ? '留空會自動用你的總儲值當滿額' : T.bal ? '例如你通常儲值多少，填了才有進度條' : '用來算進度條百分比' });
@@ -615,6 +635,15 @@ async function demoApi(action, d) {
 function demoLogin() { applyState({ ok: true, ...demoState() }); showApp(); }
 
 // ===================== 啟動 =====================
+// 定期更新在 showApp 時啟動，剛登入（不經過快取啟動）也會自動更新；只啟動一次
+let updatesStarted = false;
+function startUpdates() {
+  if (updatesStarted) return;
+  updatesStarted = true;
+  setInterval(() => { if (!document.hidden) reloadState(); }, 5 * 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) reloadState(); });
+  setInterval(render, 60000); // 倒數每分鐘更新
+}
 (function start() {
   if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
   const p = new URLSearchParams(location.search);
@@ -630,9 +659,6 @@ function demoLogin() { applyState({ ok: true, ...demoState() }); showApp(); }
   if (cached) { S = JSON.parse(cached); render(); }
   showApp();
   reloadState();
-  setInterval(() => { if (!document.hidden) reloadState(); }, 5 * 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) reloadState(); });
-  setInterval(render, 60000); // 倒數每分鐘更新
 })();
 </script>
 </body>

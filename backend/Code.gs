@@ -207,16 +207,17 @@ function publicSlot(s) {
 }
 
 function state(sub) {
-  const cfg = getCfg(sub);
-  if (!cfg) throw new Error('SESSION_EXPIRED');
-  // 手動輸入到期自動重置
-  let changed = false;
-  const res = getJSON('r_' + sub) || {};
-  cfg.slots.forEach(function (s) {
-    if (s.t === 'MANUAL' && (rollOver(s.m1) | rollOver(s.m2))) { changed = true; res[s.id] = manualResult(s); }
+  return withLock(function () {
+    const cfg = getCfg(sub);
+    if (!cfg) throw new Error('SESSION_EXPIRED');
+    let changed = false;
+    const res = getJSON('r_' + sub) || {};
+    cfg.slots.forEach(function (s) {
+      if (s.t === 'MANUAL' && (rollOver(s.m1) | rollOver(s.m2))) { changed = true; res[s.id] = manualResult(s); }
+    });
+    if (changed) { setCfg(sub, cfg); setJSON('r_' + sub, res); }
+    return { ok: true, email: cfg.email, slots: cfg.slots.map(publicSlot), results: res, lastRefresh: cfg.lastRefresh || 0 };
   });
-  if (changed) withLock(function () { setCfg(sub, cfg); setJSON('r_' + sub, res); });
-  return { ok: true, email: cfg.email, slots: cfg.slots.map(publicSlot), results: res, lastRefresh: cfg.lastRefresh || 0 };
 }
 
 function num(v, d) { const n = Number(v); return isFinite(n) ? n : (d || 0); }
@@ -241,6 +242,7 @@ function saveService(sub, s) {
     if (s.m1) slot.m1 = cleanRow(s.m1);
     if (s.m2) slot.m2 = cleanRow(s.m2);
     if (s.e !== undefined) slot.e = !!s.e;
+    if (oldType !== slot.t) slot.k = '';
     if (s.clearKey) slot.k = '';
     else if (s.key && String(s.key).trim()) slot.k = enc(String(s.key).trim().slice(0, 500));
     if (oldType !== slot.t) delete res[slot.id];
@@ -279,7 +281,7 @@ function importLocal(sub, list, overwrite) {
       const untouched = FIELDS.every(function (f) { return JSON.stringify(slot[f]) === JSON.stringify(def[id][f]); });
       const useLocal = force.indexOf(id) >= 0;
       if (untouched || useLocal) {
-        if (slot.t !== s.t) delete res[id];
+        if (slot.t !== s.t || useLocal) { delete res[id]; slot.k = ''; }
         slot.t = s.t;
         if (s.n !== undefined) slot.n = String(s.n).trim().slice(0, 30);
         if (s.a !== undefined) slot.a = String(s.a).trim().slice(0, 100);
@@ -467,12 +469,13 @@ function runJobs(jobs, now) {
 
 /** 合併新結果：失敗時保留上一次的數字，只標示錯誤。 */
 function mergeResult(old, fresh, now) {
+  if (old && (old.checkedAt || old.fetchedAt || 0) > now) return old;
   if (fresh.error) {
-    const r = Object.assign({}, old || {}, { error: fresh.error });
+    const r = Object.assign({}, old || {}, { error: fresh.error, checkedAt: now });
     if (!old) r.fetchedAt = 0;
     return r;
   }
-  const r = Object.assign({ rows: [] }, fresh, { fetchedAt: now });
+  const r = Object.assign({ rows: [] }, fresh, { fetchedAt: now, checkedAt: now });
   delete r.error;
   return r;
 }
@@ -486,9 +489,12 @@ function refreshUser(sub, onlyId) {
   const fresh = runJobs(jobs, now)[sub] || {};
   withLock(function () {
     const res = getJSON('r_' + sub) || {};
-    Object.keys(fresh).forEach(function (id) { res[id] = mergeResult(res[id], fresh[id], now); });
     const c2 = getCfg(sub);
-    if (onlyId === undefined || onlyId === null) c2.lastRefresh = now;
+    if (!c2) return;
+    Object.keys(fresh).forEach(function (id) {
+      if (JSON.stringify(cfg.slots[id]) === JSON.stringify(c2.slots[id])) res[id] = mergeResult(res[id], fresh[id], now);
+    });
+    if (onlyId === undefined || onlyId === null) c2.lastRefresh = Math.max(c2.lastRefresh || 0, now);
     setJSON('r_' + sub, res);
     setCfg(sub, c2);
   });
@@ -515,11 +521,14 @@ function refreshAllUsers() {
       if (!cfg) return;
       const res = getJSON('r_' + sub) || {};
       const f = fresh[sub] || {};
-      Object.keys(f).forEach(function (id) { res[id] = mergeResult(res[id], f[id], now); });
+      Object.keys(f).forEach(function (id) {
+        const job = jobs.find(function (j) { return j.sub === sub && String(j.slot.id) === id; });
+        if (job && JSON.stringify(job.slot) === JSON.stringify(cfg.slots[id])) res[id] = mergeResult(res[id], f[id], now);
+      });
       cfg.slots.forEach(function (s) {
         if (s.t === 'MANUAL' && (rollOver(s.m1) | rollOver(s.m2))) res[s.id] = manualResult(s);
       });
-      cfg.lastRefresh = now;
+      cfg.lastRefresh = Math.max(cfg.lastRefresh || 0, now);
       setCfg(sub, cfg);
       setJSON('r_' + sub, res);
     });
