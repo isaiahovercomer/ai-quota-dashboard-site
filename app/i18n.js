@@ -45,6 +45,8 @@
     if (entries[value] !== undefined) return entries[value];
     const marked = value.match(/^(⚠|❌) (.+)$/);
     if (marked) return marked[1] + ' ' + translate(marked[2]);
+    const retry = value.match(/^(刪除失敗|同步失敗)，請重試：(.*)$/);
+    if (retry) return (retry[1] === '刪除失敗' ? 'Deletion failed. Please try again: ' : 'Sync failed. Please try again: ') + translate(retry[2]);
     const serverError = value.match(/^伺服器錯誤 \((\d+)\)$/);
     if (serverError) return 'Server error (' + serverError[1] + ')';
     return value.replace(/^已選 (\d+)$/, 'Selected $1').replace(/^上次更新 (.+) · 每 15 分鐘自動更新$/, 'Last updated $1 · refreshes every 15 minutes').replace('尚未更新 · 按右邊 ↻ 立即更新','Not updated yet · select ↻ to refresh').replace('更新中…','Refreshing…').replace(/^已設定 (.+)，留空不變更$/, 'Set: $1; leave blank to keep').replace(/^顯示 (.+)$/, 'Show $1').replace(/^Google 登入失敗：/, 'Google sign-in failed: ')
