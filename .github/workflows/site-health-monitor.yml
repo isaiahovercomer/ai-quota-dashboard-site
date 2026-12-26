@@ -1,0 +1,66 @@
+name: 全站健康巡檢
+
+on:
+  schedule:
+    # 每天 UTC 21:17，即台北時間 05:17
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+# 只讀權限：排程不會寫入或推送到任何分支
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取出程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 執行測試
+        run: node --test
+
+      - name: 取得前一次巡檢結果（若有）
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: site-health-status
+          path: .previous-health
+
+      - name: 執行全站巡檢
+        run: |
+          if [ -f .previous-health/status.json ]; then
+            node scripts/site-health-check.mjs --previous .previous-health/status.json
+          else
+            node scripts/site-health-check.mjs --previous health/status.json
+          fi
+
+      - name: 寫入摘要
+        if: always()
+        run: |
+          if [ -f health/summary.md ]; then
+            cat health/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 上傳巡檢結果
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-health-status
+          path: |
+            health/status.json
+            health/summary.md
+          retention-days: 30
+          overwrite: true
+
+      # 說明：本排程只產出 Artifact，不會 commit、push 或強制推送到 main。
+      # 若日後要把最新 health/status.json 更新回儲存庫，應另開分支與 PR，由人工審核後合併。

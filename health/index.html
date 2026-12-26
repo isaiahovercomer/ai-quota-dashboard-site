@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全站健康巡檢儀表板</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="dashboard.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<main>
+<header class="top">
+  <img src="../icon.png" width="56" height="56" decoding="async" alt="">
+  <div>
+    <h1>全站健康巡檢儀表板</h1>
+    <small>自動檢查各站是否正常、回應時間與安全標頭，並比對前一次紀錄找出退化</small>
+  </div>
+</header>
+
+<section class="toolbar" aria-label="資料操作">
+  <button type="button" id="reload-btn">重新整理</button>
+  <label class="file-btn" for="file-input">載入 status.json 檔案</label>
+  <input type="file" id="file-input" accept="application/json,.json" class="visually-hidden">
+  <a class="link-btn" href="../">回到首頁</a>
+</section>
+<p id="load-message" class="message" role="status" aria-live="polite">正在載入巡檢結果…</p>
+
+<section aria-labelledby="overview-title">
+  <h2 id="overview-title">總覽</h2>
+  <div class="cards" id="overview"></div>
+  <p class="meta" id="generated-at"></p>
+</section>
+
+<section aria-labelledby="alerts-title" id="alerts-section">
+  <h2 id="alerts-title">異常與退化警報</h2>
+  <ul class="alerts" id="alerts"></ul>
+</section>
+
+<section aria-labelledby="sites-title">
+  <h2 id="sites-title">各站狀態</h2>
+  <div class="filters">
+    <div class="level-filters" role="group" aria-label="依判定篩選">
+      <button type="button" data-level="all" aria-pressed="true">全部</button>
+      <button type="button" data-level="ok" aria-pressed="false">正常</button>
+      <button type="button" data-level="warn" aria-pressed="false">提醒</button>
+      <button type="button" data-level="error" aria-pressed="false">異常</button>
+    </div>
+    <label class="field">分類
+      <select id="category-filter"><option value="all">全部分類</option></select>
+    </label>
+    <label class="field">搜尋
+      <input type="search" id="search-input" placeholder="站名或網址" autocomplete="off">
+    </label>
+  </div>
+  <p class="meta" id="result-count" aria-live="polite"></p>
+  <div class="site-list" id="site-list"></div>
+</section>
+
+<footer>
+  <small>燈號說明：🟢 有　🔴 沒有。安全標頭包含 CSP、X-Frame-Options、X-Content-Type-Options（nosniff）與 Referrer-Policy。「一生」放在 GitHub Pages，無法送出自訂標頭，CSP 以頁面裏的 meta 標籤判定。</small>
+</footer>
+</main>
+</body>
+</html>
