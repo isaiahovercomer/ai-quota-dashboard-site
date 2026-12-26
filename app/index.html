@@ -28,7 +28,7 @@ input{font:inherit}
 .label{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.04em}
 .sub{color:var(--sub);font-size:13px}
 .card{background:var(--s);border-radius:20px;padding:16px;margin-top:14px}
-.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.13);color:var(--sub);white-space:nowrap}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.13);color:#C4CBD6;white-space:nowrap}
 .pill.a{background:rgba(61,220,151,.12);color:var(--a)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font-weight:600;font-size:15px;padding:0 16px;width:100%}
 .btn.primary{background:var(--a);color:var(--bg)}
@@ -87,8 +87,8 @@ h1{font-size:28px;margin:0}
 .result{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px}
 .result.ok{background:rgba(61,220,151,.12);border:1px solid var(--a)}
 .result.bad{background:rgba(255,92,122,.12);border:1px solid var(--r)}
-.switch{width:52px;height:32px;border-radius:16px;background:#3A4760;position:relative;flex:none;transition:.2s}
-.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:.2s}
+.switch{width:52px;height:44px;border-radius:16px;background:#3A4760;position:relative;flex:none;transition:.2s}
+.switch::after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:.2s}
 .switch.on{background:var(--a)}.switch.on::after{left:24px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2B3547;color:var(--t);padding:12px 18px;border-radius:14px;z-index:20;max-width:90vw;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 a{color:var(--a)}
@@ -115,6 +115,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
  .lang-toggle{min-width:54px;min-height:44px;border:1px solid var(--stroke);border-radius:12px;background:var(--s);color:var(--t);font-weight:600}
+a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .language-bar{max-width:760px;margin:auto;padding:8px 18px 0;text-align:right}
 </style>
 </head>
@@ -132,7 +133,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </button>
   <p id="cfgMissing" class="callout hidden">網站尚未完成後端設定（Google 登入用戶端 ID 或後端網址），請稍後再試。</p>
   <p class="sub" style="margin-top:26px;text-align:center"><a href="../privacy.html">隱私權政策</a> · <a href="../">支援</a></p>
-  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.3（2026/12/24） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
+  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.4（2026/12/26） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
 </section>
 
 <!-- 主畫面 -->
@@ -177,7 +178,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <div class="label">關於</div>
     <p class="sub" style="font-size:13.5px;margin:6px 0 0">• 伺服器每 15 分鐘自動查詢一次，打開時看到的就是最新數字；按右上角 ↻ 可立即更新。<br>• 金鑰加密保存在後端，只用來向各家官方 API 查詢你自己的帳戶。超過 30 天沒打開會暫停自動更新。<br>• <a href="../privacy.html">隱私權政策</a> · <a href="../">支援</a></p>
   </div>
-  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.3（2026/12/24） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
+  <p class="sub" style="text-align:center;font-size:12px;margin:18px 0 8px">AI額度即時儀表板 v1.0.4（2026/12/26） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></p>
 </section>
 
 <!-- 設定頁 -->
@@ -287,7 +288,7 @@ function buildCard(s, res, now = Date.now()) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function cardHTML(m, onclick) {
   return `<button class="q" ${onclick ? `onclick="${onclick}"` : 'disabled style="cursor:default"'}>
-    <div class="row" style="gap:6px"><span class="t grow">${esc(m.title)}</span><span class="pill">${m.tag}</span></div>
+    <div class="row" style="gap:6px"><span class="t grow">${esc(m.title)}</span><span class="pill">${esc(m.tag)}</span></div>
     <div class="r1" style="color:${C[m.c1]}">${esc(m.row1)}</div>
     ${m.bar !== null ? `<div class="bar"><i style="width:${m.bar}%;background:${C[m.barTone]}"></i></div>` : ''}
     <div class="r2" style="color:${C[m.c2]}">${esc(m.row2)}</div></button>`;
