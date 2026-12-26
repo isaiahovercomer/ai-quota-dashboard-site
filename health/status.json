@@ -1,0 +1,1763 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26T16:36:15.624Z",
+  "previousGeneratedAt": "2026-12-26T16:36:13.504Z",
+  "summary": {
+    "total": 45,
+    "ok": 45,
+    "warn": 0,
+    "error": 0,
+    "alerts": 0,
+    "avgResponseMs": 159,
+    "medianResponseMs": 117
+  },
+  "alerts": [],
+  "sites": [
+    {
+      "id": "greatmystery",
+      "name": "適婚聖徒交通平台",
+      "url": "https://greatmystery.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "marriage-fellowship",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "1b0263a0",
+        "currentDeploymentId": "db30923c",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 331,
+      "finalUrl": "https://greatmystery.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "mf-v0.5.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 585,
+        "serviceWorkerVersion": "mf-v0.5.0"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:13.711Z"
+    },
+    {
+      "id": "morning-revival-today",
+      "name": "中英晨興聖言",
+      "url": "https://morning-revival-today.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "morning-revival-today",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "105b5725",
+        "currentDeploymentId": "7e8acc41",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 220,
+      "finalUrl": "https://morning-revival-today.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": true,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "3.3.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 306,
+        "serviceWorkerVersion": "3.3.0"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:13.841Z"
+    },
+    {
+      "id": "rcvbibletopics",
+      "name": "聖經恢復本分類檢索",
+      "url": "https://rcvbibletopics.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "rcvbibletopics",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "ddb32e65",
+        "currentDeploymentId": "76cc28c5",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 384,
+      "finalUrl": "https://rcvbibletopics.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "0.2.2"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 595,
+        "serviceWorkerVersion": "0.2.2"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:13.844Z"
+    },
+    {
+      "id": "oneaccord",
+      "name": "同聲",
+      "url": "https://oneaccord.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "oneaccord",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "93c8c67d",
+        "currentDeploymentId": "eb58db19",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 216,
+      "finalUrl": "https://oneaccord.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "tongsheng-1.1.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 285,
+        "serviceWorkerVersion": "tongsheng-1.1.0"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:13.846Z"
+    },
+    {
+      "id": "praywall",
+      "name": "代禱牆",
+      "url": "https://praywall.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-prayer-wall",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "47aa8ca3",
+        "currentDeploymentId": "a2658f80",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 412,
+      "finalUrl": "https://praywall.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "prayer-wall-v1.21.3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 678,
+        "serviceWorkerVersion": "prayer-wall-v1.21.3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:13.847Z"
+    },
+    {
+      "id": "lives-of-faith",
+      "name": "一生（聖經人物與召會歷史人物）",
+      "url": "https://isaiahovercomer.github.io/lives-of-faith/",
+      "category": "已優化上線",
+      "hosting": "GitHub Pages",
+      "repo": "lives-of-faith",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "前一版 main 3c5c4ce",
+        "currentDeploymentId": "Pages build f5ab469",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 218,
+      "finalUrl": "https://isaiahovercomer.github.io/lives-of-faith/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": false,
+        "referrer-policy": false
+      },
+      "metaCsp": true,
+      "serviceWorker": {
+        "present": true,
+        "path": "/lives-of-faith/sw.js",
+        "version": "lives-of-faith-v11.5.1"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 303,
+        "serviceWorkerVersion": "lives-of-faith-v11.5.1"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:13.856Z"
+    },
+    {
+      "id": "bible-timemap",
+      "name": "聖經史地時間軸",
+      "url": "https://bible-timemap.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "bible-atlas",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "d70e8d8c",
+        "currentDeploymentId": "4fcb2f49",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 170,
+      "finalUrl": "https://bible-timemap.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "ba-1.5.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 176,
+        "serviceWorkerVersion": "ba-1.5.0"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.083Z"
+    },
+    {
+      "id": "gospel-tracts-animation",
+      "name": "兒童家長福音單張",
+      "url": "https://gospel-tracts-animation.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "gospel-tracts-animation",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "3cc8ce75",
+        "currentDeploymentId": "63076b3e",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 139,
+      "finalUrl": "https://gospel-tracts-animation.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "gospel-tracts-v1.1.2"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 209,
+        "serviceWorkerVersion": "gospel-tracts-v1.1.2"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.114Z"
+    },
+    {
+      "id": "album-keeper",
+      "name": "主恢復相簿收納師",
+      "url": "https://album-keeper.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "photo-tidy",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "35a53f24",
+        "currentDeploymentId": "3cbf8641",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 344,
+      "finalUrl": "https://album-keeper.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "album-keeper-v3.4.2-account-link-audit"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 267,
+        "serviceWorkerVersion": "album-keeper-v3.4.2-account-link-audit"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.133Z"
+    },
+    {
+      "id": "message-reader",
+      "name": "主恢復信息文字閱讀",
+      "url": "https://message-reader.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "message-reader",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "28e0545d",
+        "currentDeploymentId": "aee28476",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 112,
+      "finalUrl": "https://message-reader.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "0.14.1"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 169,
+        "serviceWorkerVersion": "0.14.1"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.169Z"
+    },
+    {
+      "id": "line-signup",
+      "name": "LINE簡易活動登記",
+      "url": "https://line-signup.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-signup",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "7c336d9f",
+        "currentDeploymentId": "7345380a",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 303,
+      "finalUrl": "https://line-signup.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "signup-v1.70.3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 430,
+        "serviceWorkerVersion": "signup-v1.70.3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.280Z"
+    },
+    {
+      "id": "isaiah-hub",
+      "name": "網頁總覽",
+      "url": "https://isaiah-hub.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "isaiahovercomer.github.io",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "aeb890e2",
+        "currentDeploymentId": "6c812c34",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 117,
+      "finalUrl": "https://isaiah-hub.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 185,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.310Z"
+    },
+    {
+      "id": "line-love-letter",
+      "name": "LINE流通神聖的愛圖卡",
+      "url": "https://line-love-letter.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-love-letter",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "50ae558d",
+        "currentDeploymentId": "c28c6e3a",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 279,
+      "finalUrl": "https://line-love-letter.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "loveletter-v1.31.2"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 426,
+        "serviceWorkerVersion": "loveletter-v1.31.2"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.312Z"
+    },
+    {
+      "id": "line-outreach",
+      "name": "開展隊記錄彙整",
+      "url": "https://line-outreach.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-outreach",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "668fe738",
+        "currentDeploymentId": "9031b1de",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 243,
+      "finalUrl": "https://line-outreach.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "outreach-v1.46.3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 386,
+        "serviceWorkerVersion": "outreach-v1.46.3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.354Z"
+    },
+    {
+      "id": "line-link-card",
+      "name": "LINE網頁圖卡",
+      "url": "https://line-link-card.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-link-card",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "55418928",
+        "currentDeploymentId": "040fa12e",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 222,
+      "finalUrl": "https://line-link-card.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "linkcard-v1.10.2"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 257,
+        "serviceWorkerVersion": "linkcard-v1.10.2"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.359Z"
+    },
+    {
+      "id": "fulltime-weekly-report",
+      "name": "全時間工作重點回報",
+      "url": "https://fulltime-weekly-report.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "fulltime-weekly-report",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "4a36e33e",
+        "currentDeploymentId": "c21583f9",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 202,
+      "finalUrl": "https://fulltime-weekly-report.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "report-v1.23.5"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 292,
+        "serviceWorkerVersion": "report-v1.23.5"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.538Z"
+    },
+    {
+      "id": "my-church-life",
+      "name": "我的召會生活",
+      "url": "https://my-church-life.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "my-church-life",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "d0b30bdf",
+        "currentDeploymentId": "54880bf7",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 127,
+      "finalUrl": "https://my-church-life.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 97,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.539Z"
+    },
+    {
+      "id": "hymn-translation",
+      "name": "詩歌翻譯平台",
+      "url": "https://hymn-translation.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "hymn-translation",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "d4672d6b",
+        "currentDeploymentId": "110a607a",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 117,
+      "finalUrl": "https://hymn-translation.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "2.19.10"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 146,
+        "serviceWorkerVersion": "2.19.10"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.620Z"
+    },
+    {
+      "id": "interlinear-bible",
+      "name": "原文對照聖經",
+      "url": "https://interlinear-bible-bcq.pages.dev/app/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "interlinear-bible-pwa",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "dc933160",
+        "currentDeploymentId": "6fe0d2a2",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 89,
+      "finalUrl": "https://interlinear-bible-bcq.pages.dev/app/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/app/sw.js",
+        "version": "0.8.2"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 101,
+        "serviceWorkerVersion": "0.8.2"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.638Z"
+    },
+    {
+      "id": "tslinterpreter",
+      "name": "台灣手語翻譯",
+      "url": "https://tslinterpreter.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "tsl-translator",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "54fbaa77",
+        "currentDeploymentId": "24b3e5a3",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 106,
+      "finalUrl": "https://tslinterpreter.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "tsl-v0.20.8-lang3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 160,
+        "serviceWorkerVersion": "tsl-v0.20.8-lang3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.650Z"
+    },
+    {
+      "id": "line-calendar",
+      "name": "LINE 活動行事曆",
+      "url": "https://line-calendar.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-calendar",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "3590ba14",
+        "currentDeploymentId": "3f715803",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 162,
+      "finalUrl": "https://line-calendar.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "linecal-v1.1.1"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 214,
+        "serviceWorkerVersion": "linecal-v1.1.1"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.656Z"
+    },
+    {
+      "id": "line-read-together",
+      "name": "聖經書報共同追求",
+      "url": "https://line-read-together.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "line-read-together",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "0b26f411",
+        "currentDeploymentId": "6aa2e174",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 191,
+      "finalUrl": "https://line-read-together.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "readtogether-v1.6.3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 344,
+        "serviceWorkerVersion": "readtogether-v1.6.3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.767Z"
+    },
+    {
+      "id": "curd-honey-bible-journey",
+      "name": "奶酪與蜂蜜",
+      "url": "https://curd-honey-bible-journey.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "curd-honey-bible-journey",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "cbe2f3a1",
+        "currentDeploymentId": "e61e595f",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 160,
+      "finalUrl": "https://curd-honey-bible-journey.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "curd-honey-v1.0.3"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 82,
+        "serviceWorkerVersion": "curd-honey-v1.0.3"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.782Z"
+    },
+    {
+      "id": "pdb-workbench",
+      "name": "PDB 文件工作台",
+      "url": "https://pdb-workbench.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "pdb-workbench",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "d3174f2e",
+        "currentDeploymentId": "39a0a001",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 180,
+      "finalUrl": "https://pdb-workbench.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 141,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.783Z"
+    },
+    {
+      "id": "2026-twyp-chlife",
+      "name": "全臺青年統計",
+      "url": "https://2026-twyp-chlife.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "2026-twyp-chlife",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "4696198e",
+        "currentDeploymentId": "f4e5bd64",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 131,
+      "finalUrl": "https://2026-twyp-chlife.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 125,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.813Z"
+    },
+    {
+      "id": "2026-tcchlife-pyramid",
+      "name": "台中聚會統計",
+      "url": "https://2026-tcchlife-pyramid.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "2026-tcchlife-pyramid",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "332156ac",
+        "currentDeploymentId": "181fc5a4",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 87,
+      "finalUrl": "https://2026-tcchlife-pyramid.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 149,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.865Z"
+    },
+    {
+      "id": "numbered-score-studio",
+      "name": "譜間簡譜工作室",
+      "url": "https://numbered-score-studio.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "numbered-score-studio-src",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "533a82ee",
+        "currentDeploymentId": "8131f020",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 90,
+      "finalUrl": "https://numbered-score-studio.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "255bf191333c"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 135,
+        "serviceWorkerVersion": "255bf191333c"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.875Z"
+    },
+    {
+      "id": "ai-quota-dashboard-site",
+      "name": "AI額度儀表板",
+      "url": "https://ai-quota-dashboard-site.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "ai-quota-dashboard-site",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "2b146cb7",
+        "currentDeploymentId": "8059a5e7",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 101,
+      "finalUrl": "https://ai-quota-dashboard-site.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 81,
+        "serviceWorkerVersion": null
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.971Z"
+    },
+    {
+      "id": "baby-naming-master",
+      "name": "寶寶命名大師",
+      "url": "https://baby-naming-master.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "baby-naming-master",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "b8091bcc",
+        "currentDeploymentId": "3e6e5109",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 152,
+      "finalUrl": "https://baby-naming-master.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "bn-v12"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 102,
+        "serviceWorkerVersion": "bn-v12"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:14.981Z"
+    },
+    {
+      "id": "familytime365",
+      "name": "家庭時光365",
+      "url": "https://familytime365.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "family-story-365",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "8fa0571b",
+        "currentDeploymentId": "fef31dbc",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 94,
+      "finalUrl": "https://familytime365.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "family-story-365-shell-v39"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 70,
+        "serviceWorkerVersion": "family-story-365-shell-v39"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:15.028Z"
+    },
+    {
+      "id": "full-time-growing",
+      "name": "一生全時間長大",
+      "url": "https://full-time-growing.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "full-time-growing",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "2fef5062",
+        "currentDeploymentId": "ddcc893b",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 108,
+      "finalUrl": "https://full-time-growing.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "97bddcad929b"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 56,
+        "serviceWorkerVersion": "97bddcad929b"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:15.080Z"
+    },
+    {
+      "id": "heybiblos",
+      "name": "嘿！你讀過聖經嗎？",
+      "url": "https://heybiblos.pages.dev/",
+      "category": "已優化上線",
+      "hosting": "Cloudflare Pages",
+      "repo": "bible-quiz-game",
+      "optimized": true,
+      "rollback": {
+        "deploymentId": "8c6f471b",
+        "currentDeploymentId": "4ff2c579",
+        "note": "回滾點為部署前的正式版本"
+      },
+      "level": "ok",
+      "status": 200,
+      "responseMs": 104,
+      "finalUrl": "https://heybiblos.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "bq-v435"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 62,
+        "serviceWorkerVersion": "bq-v435"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:15.122Z"
+    },
+    {
+      "id": "ar-cam",
+      "name": "AR 濾鏡相機",
+      "url": "https://ar-cam.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 106,
+      "finalUrl": "https://ar-cam.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": true,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "1.5.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 67,
+        "serviceWorkerVersion": "1.5.0"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.134Z"
+    },
+    {
+      "id": "muse-agora",
+      "name": "Muse人機共創沙龍",
+      "url": "https://muse-agora.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 84,
+      "finalUrl": "https://muse-agora.pages.dev/",
+      "headers": {
+        "content-security-policy": true,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "778a1944692b"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 117,
+        "serviceWorkerVersion": "778a1944692b"
+      },
+      "issues": [],
+      "checkedAt": "2026-12-26T16:36:15.186Z"
+    },
+    {
+      "id": "meet-face-book",
+      "name": "見面認識 MeetFace",
+      "url": "https://meet-face-book.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 80,
+      "finalUrl": "https://meet-face-book.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "996da5f769dd"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 77,
+        "serviceWorkerVersion": "996da5f769dd"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.187Z"
+    },
+    {
+      "id": "propaoverseas",
+      "name": "主恢復全球開展代禱地圖",
+      "url": "https://propaoverseas.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 90,
+      "finalUrl": "https://propaoverseas.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": true,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "global-prayer-globe-v2.2.0"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 79,
+        "serviceWorkerVersion": "global-prayer-globe-v2.2.0"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.189Z"
+    },
+    {
+      "id": "green-pasture",
+      "name": "青草地上－牧養家排材料庫",
+      "url": "https://green-pasture.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 97,
+      "finalUrl": "https://green-pasture.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "gp-v0.15.1"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 77,
+        "serviceWorkerVersion": "gp-v0.15.1"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.233Z"
+    },
+    {
+      "id": "taichung-halls-2026",
+      "name": "台中市召會 二十二會所地圖與架構總覽",
+      "url": "https://taichung-halls-2026.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 111,
+      "finalUrl": "https://taichung-halls-2026.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 130,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.272Z"
+    },
+    {
+      "id": "taiwan-life-time-machine",
+      "name": "台灣人生時光機",
+      "url": "https://taiwan-life-time-machine.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 156,
+      "finalUrl": "https://taiwan-life-time-machine.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 244,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.279Z"
+    },
+    {
+      "id": "lsmoutlineindex",
+      "name": "歷年特會訓練文獻檢索",
+      "url": "https://lsmoutlineindex.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 84,
+      "finalUrl": "https://lsmoutlineindex.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": true,
+        "path": "/sw.js",
+        "version": "lsm-v277"
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 120,
+        "serviceWorkerVersion": "lsm-v277"
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.296Z"
+    },
+    {
+      "id": "chlife-stat",
+      "name": "主恢復的烏陵土明｜點名系統前端介面小幫手",
+      "url": "https://chlife-stat.pages.dev/",
+      "category": "公開站（無 repo）",
+      "hosting": "Cloudflare Pages",
+      "repo": "isaiahovercomer.github.io",
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 102,
+      "finalUrl": "https://chlife-stat.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 170,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.326Z"
+    },
+    {
+      "id": "green-pasture-hymns1",
+      "name": "青草地上 詩歌 1",
+      "url": "https://green-pasture-hymns1.pages.dev/",
+      "category": "音檔子站",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 90,
+      "finalUrl": "https://green-pasture-hymns1.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 106,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.329Z"
+    },
+    {
+      "id": "green-pasture-hymns2",
+      "name": "青草地上 詩歌 2",
+      "url": "https://green-pasture-hymns2.pages.dev/",
+      "category": "音檔子站",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 86,
+      "finalUrl": "https://green-pasture-hymns2.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 110,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.378Z"
+    },
+    {
+      "id": "green-pasture-hymns3",
+      "name": "青草地上 詩歌 3",
+      "url": "https://green-pasture-hymns3.pages.dev/",
+      "category": "音檔子站",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 88,
+      "finalUrl": "https://green-pasture-hymns3.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 88,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.420Z"
+    },
+    {
+      "id": "green-pasture-hymns4",
+      "name": "青草地上 詩歌 4",
+      "url": "https://green-pasture-hymns4.pages.dev/",
+      "category": "音檔子站",
+      "hosting": "Cloudflare Pages",
+      "repo": null,
+      "optimized": false,
+      "rollback": null,
+      "level": "ok",
+      "status": 200,
+      "responseMs": 80,
+      "finalUrl": "https://green-pasture-hymns4.pages.dev/",
+      "headers": {
+        "content-security-policy": false,
+        "x-frame-options": false,
+        "x-content-type-options": true,
+        "referrer-policy": true
+      },
+      "metaCsp": false,
+      "serviceWorker": {
+        "present": false,
+        "path": null,
+        "version": null
+      },
+      "previous": {
+        "status": 200,
+        "responseMs": 122,
+        "serviceWorkerVersion": null
+      },
+      "issues": [
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "header_notice",
+          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        }
+      ],
+      "checkedAt": "2026-12-26T16:36:15.483Z"
+    }
+  ]
+}
