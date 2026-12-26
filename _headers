@@ -1,26 +1,47 @@
 /*
   Cache-Control: public, max-age=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self' https://accounts.google.com
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
 /*.html
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /app
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /app/
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/app/index.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /app/sw.js
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /locale.js
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /app/locale.js
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
 
 /app/i18n.js
-  Cache-Control: no-cache
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
