@@ -55,3 +55,16 @@ button[aria-pressed=true]{background:var(--primary);color:#0b1a13;border-color:v
 .issues li.info{color:var(--muted)}
 footer{margin-top:32px}
 @media(max-width:480px){main{padding:24px 14px 48px}.top{align-items:flex-start;gap:12px}.top img{width:48px;height:48px}.site-list{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trend-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;min-width:0}
+.trend-chart{display:block;width:100%;height:auto;overflow:visible}
+.trend-axis{stroke:var(--muted);stroke-width:1}
+.trend-line{stroke:var(--primary);stroke-width:3}
+.trend-point{fill:var(--primary)}
+.trend-point.warn,.trend-alert-point{fill:var(--warn)}
+.trend-point.error{fill:var(--danger)}
+.trend-alert-line{stroke:var(--warn);stroke-width:2;stroke-dasharray:6 4}
+.trend-label{fill:var(--text);font-size:15px}
+.trend-date{fill:var(--muted);font-size:13px}
+.trend-alert-label{fill:var(--warn);font-size:13px}
+.site button{margin-top:12px}
+.site-trend p{margin:8px 0}
