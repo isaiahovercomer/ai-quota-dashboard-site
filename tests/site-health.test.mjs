@@ -140,21 +140,26 @@ test('儀表板不使用 innerHTML，也不載入外部資源', () => {
   assert.ok(!/(src|href)=["']https?:\/\//.test(html));
   assert.ok(!/\son[a-z]+=/i.test(html), '不使用 inline 事件處理器');
   assert.ok(html.includes('lang="zh-Hant"'));
+  assert.match(html, /src="trend\.js"/);
 });
 
 test('文字遵守台灣福音書房用字', () => {
-  for (const f of ['../health/index.html', '../health/dashboard.js', '../health/README.md', '../scripts/site-health-check.mjs', '../health/sites.json']) {
+  for (const f of ['../health/index.html', '../health/dashboard.js', '../health/trend.js', '../health/history.json', '../health/README.md', '../scripts/site-health-check.mjs', '../health/sites.json']) {
     const text = read(f);
     assert.ok(!text.includes('\u88e1'), f + ' 含有「裡」');
     assert.ok(!text.includes('\u4ec0\u9ebc'), f + ' 含有「什麼」');
   }
 });
 
-test('排程只產出 Artifact，不會推送', () => {
+test('排程只在 main 的指定事件提交巡檢結果', () => {
   const wf = read('../.github/workflows/site-health-monitor.yml');
-  assert.ok(wf.includes('schedule:'));
-  assert.ok(wf.includes('workflow_dispatch'));
-  assert.ok(wf.includes('contents: read'));
-  assert.ok(wf.includes('upload-artifact'));
-  assert.ok(!/git\s+push|contents:\s*write/.test(wf));
+  assert.match(wf, /schedule:/);
+  assert.match(wf, /workflow_dispatch/);
+  assert.match(wf, /contents:\s*write/);
+  assert.match(wf, /GITHUB_STEP_SUMMARY/);
+  assert.match(wf, /\[skip ci\]/);
+  assert.match(wf, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(wf, /github\.event_name == 'schedule'/);
+  assert.match(wf, /github\.event_name == 'workflow_dispatch'/);
+  assert.doesNotMatch(wf, /(?:upload|download)-artifact|git push[^\n]*(?:--force|-f\b)/);
 });

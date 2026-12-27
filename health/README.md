@@ -9,6 +9,8 @@
 | `health/sites.json` | 站點清單：正式網址、分類、託管平台、回滾點、預期安全標頭 |
 | `scripts/site-health-check.mjs` | 巡檢程式（Node.js 18 以上，零額外依賴） |
 | `health/status.json` | 最近一次巡檢結果 |
+| `health/history.json` | 每日巡檢快照 |
+| `health/trend.js` | 趨勢圖座標計算 |
 | `health/summary.md` | 簡明 Markdown 摘要 |
 | `health/index.html` | 一頁式儀表板 |
 | `.github/workflows/site-health-monitor.yml` | 每日排程 |
@@ -20,7 +22,7 @@ node scripts/site-health-check.mjs
 node --test
 ```
 
-常用參數：`--sites`、`--previous`、`--out`、`--summary`、`--concurrency`、`--no-previous`（不和前一次比較）。
+常用參數：`--sites`、`--previous`、`--out`、`--summary`、`--concurrency`、`--no-previous`（不和前一次比較）、`--history`（指定歷史檔）、`--no-history`（不讀寫歷史檔）。
 
 ## 判定規則
 
@@ -33,8 +35,10 @@ node --test
 
 開啟 `health/index.html` 會自動載入同目錄的 `status.json`。也可以按「載入 status.json 檔案」手動選擇其他巡檢結果。上方先列出異常與退化警報，下方可依判定、分類篩選，或搜尋站名與網址。
 
+## 歷史紀錄與趨勢
+
+歷史紀錄以台北日期區分，每日重複巡檢會覆蓋當日快照。以最新快照日期為基準，保留最近 30 天，最多 30 筆。總覽下方顯示全站平均回應時間與警報次數，各站卡片可展開回應時間與狀態走勢。歷史檔缺失或損毀時，儀表板仍可顯示目前狀態。
+
 ## 排程行為
 
-排程每天台北時間 05:17 執行，也可手動觸發。結果以 Artifact `site-health-status` 保存 30 天，並寫入執行摘要。下一次執行會先下載前一次的 Artifact 作為比較基準；下載不到時，改用儲存庫裏的 `health/status.json`。
-
-排程只有讀取權限，不會 commit、push 或強制推送到 main。若要把最新結果更新回儲存庫，應另開分支與 PR，經審核後合併。
+排程每天台北時間 05:17 執行，也可手動觸發。巡檢以前一次儲存庫裏的 `health/status.json` 為比較基準，並將摘要寫入執行摘要。只有在 main 上由排程或手動觸發時，才會將 `health/status.json` 與 `health/history.json` 提交並推送回 main；不再使用 Artifact。若更新衝突或推送失敗，會略過該次更新。

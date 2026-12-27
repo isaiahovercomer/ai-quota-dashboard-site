@@ -225,6 +225,58 @@ export function validateStatus(status) {
   return errors;
 }
 
+// ---------- 每日歷史 ----------
+export function taipeiDate(iso) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+}
+
+export function emptyHistory() {
+  return { schemaVersion: 1, updatedAt: null, retentionDays: 30, snapshots: [] };
+}
+
+export function validateHistory(history) {
+  const errors = [];
+  if (!history || typeof history !== 'object' || Array.isArray(history)) return ['歷史資料不是物件'];
+  if (history.schemaVersion !== 1 || !Number.isInteger(history.retentionDays) || history.retentionDays < 1 || !Array.isArray(history.snapshots)) return ['歷史資料格式錯誤'];
+  if (!(history.updatedAt === null || (typeof history.updatedAt === 'string' && Number.isFinite(Date.parse(history.updatedAt))))) errors.push('updatedAt 不合法');
+  const dates = new Set();
+  for (const s of history.snapshots) {
+    if (!s || typeof s !== 'object' || typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || !Number.isFinite(Date.parse(s.date)) || new Date(s.date).toISOString().slice(0, 10) !== s.date || typeof s.generatedAt !== 'string' || !Number.isFinite(Date.parse(s.generatedAt)) || taipeiDate(s.generatedAt) !== s.date || !s.summary || typeof s.summary !== 'object' || !s.sites || typeof s.sites !== 'object' || Array.isArray(s.sites)) { errors.push('快照格式錯誤'); continue; }
+    if (dates.has(s.date)) errors.push('日期重複');
+    dates.add(s.date);
+    for (const k of ['total', 'ok', 'warn', 'error', 'alerts']) if (!Number.isInteger(s.summary[k]) || s.summary[k] < 0) errors.push('摘要格式錯誤');
+    for (const k of ['avgResponseMs', 'medianResponseMs']) if (!(s.summary[k] === null || (Number.isFinite(s.summary[k]) && s.summary[k] >= 0))) errors.push('時間格式錯誤');
+    for (const site of Object.values(s.sites)) if (!site || !['ok', 'warn', 'error'].includes(site.level) || !(site.responseMs === null || (Number.isFinite(site.responseMs) && site.responseMs >= 0)) || !Number.isInteger(site.alerts) || site.alerts < 0 || !(site.status === null || Number.isInteger(site.status))) errors.push('站點格式錯誤');
+  }
+  return errors;
+}
+
+export function normalizeHistory(raw) {
+  return validateHistory(raw).length ? emptyHistory() : raw;
+}
+
+export async function readHistory(file) {
+  try { return normalizeHistory(JSON.parse(await readFile(file, 'utf8'))); } catch { return emptyHistory(); }
+}
+
+export function snapshotFromStatus(status) {
+  const keys = ['total', 'ok', 'warn', 'error', 'alerts', 'avgResponseMs', 'medianResponseMs'];
+  return { date: taipeiDate(status.generatedAt), generatedAt: status.generatedAt,
+    summary: Object.fromEntries(keys.map((k) => [k, status.summary[k] ?? null])),
+    sites: Object.fromEntries(status.sites.map((s) => [s.id, { level: s.level, responseMs: s.responseMs, alerts: s.issues.filter((i) => i.severity !== 'info').length, status: s.status }])) };
+}
+
+export function updateHistory(history, status, { retentionDays = 30, maxSnapshots = 30 } = {}) {
+  const snapshot = snapshotFromStatus(status);
+  const byDate = new Map(normalizeHistory(history).snapshots.map((s) => [s.date, s]));
+  const existing = byDate.get(snapshot.date);
+  if (!existing || Date.parse(snapshot.generatedAt) >= Date.parse(existing.generatedAt)) byDate.set(snapshot.date, snapshot);
+  const sorted = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const latest = sorted.at(-1).date;
+  const cutoff = new Date(Date.parse(latest + 'T00:00:00Z') - (retentionDays - 1) * 86400000).toISOString().slice(0, 10);
+  return { schemaVersion: 1, updatedAt: sorted.at(-1).generatedAt, retentionDays, snapshots: sorted.filter((s) => s.date >= cutoff).slice(-maxSnapshots) };
+}
+
 // ---------- 網路 ----------
 async function fetchWithTimeout(url, timeoutMs) {
   const ctrl = new AbortController();
@@ -397,7 +449,7 @@ export function buildSummaryMarkdown(status) {
 }
 
 function parseArgs(argv) {
-  const opts = { sites: 'health/sites.json', previous: 'health/status.json', out: 'health/status.json', summary: 'health/summary.md', concurrency: 6, previousEnabled: true };
+  const opts = { sites: 'health/sites.json', previous: 'health/status.json', out: 'health/status.json', summary: 'health/summary.md', concurrency: 6, previousEnabled: true, history: 'health/history.json', historyEnabled: true };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--sites') opts.sites = argv[++i];
@@ -405,6 +457,8 @@ function parseArgs(argv) {
     else if (a === '--out') opts.out = argv[++i];
     else if (a === '--summary') opts.summary = argv[++i];
     else if (a === '--concurrency') opts.concurrency = Number(argv[++i]) || 6;
+    else if (a === '--history') opts.history = argv[++i];
+    else if (a === '--no-history') opts.historyEnabled = false;
     else if (a === '--no-previous') opts.previousEnabled = false;
   }
   return opts;
@@ -428,6 +482,7 @@ export async function main(argv = process.argv.slice(2)) {
       else console.error('前一次紀錄格式不符，略過比較。');
     } catch { console.error('前一次紀錄無法解析，略過比較。'); }
   }
+  const history = opts.historyEnabled ? await readHistory(opts.history) : null;
   const defaults = { ...DEFAULTS, ...(config.defaults || {}) };
   const results = await mapLimit(config.sites, opts.concurrency, (site) => checkSite(site, defaults));
   const status = buildStatus(config, results, previous);
@@ -435,6 +490,10 @@ export async function main(argv = process.argv.slice(2)) {
   if (verrs.length) { console.error('產生的 status.json 格式有誤：\n- ' + verrs.join('\n- ')); return 2; }
   await mkdir(path.dirname(path.resolve(opts.out)), { recursive: true });
   await writeFile(opts.out, JSON.stringify(status, null, 2) + '\n');
+  if (opts.historyEnabled) {
+    await mkdir(path.dirname(path.resolve(opts.history)), { recursive: true });
+    await writeFile(opts.history, JSON.stringify(updateHistory(history, status), null, 2) + '\n');
+  }
   await mkdir(path.dirname(path.resolve(opts.summary)), { recursive: true });
   await writeFile(opts.summary, buildSummaryMarkdown(status));
   const s = status.summary;

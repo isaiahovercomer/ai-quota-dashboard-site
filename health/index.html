@@ -6,6 +6,7 @@
 <title>全站健康巡檢儀表板</title>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="dashboard.css">
+<script src="trend.js" defer></script>
 <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -30,6 +31,11 @@
   <h2 id="overview-title">總覽</h2>
   <div class="cards" id="overview"></div>
   <p class="meta" id="generated-at"></p>
+</section>
+
+<section aria-labelledby="trend-title">
+  <h2 id="trend-title">近 30 天趨勢</h2>
+  <div id="trend-overview" class="trend-panel"><p class="meta">正在載入歷史紀錄…</p></div>
 </section>
 
 <section aria-labelledby="alerts-title" id="alerts-section">
