@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T23:06:52.638Z",
+  "updatedAt": "2026-12-27T23:37:06.662Z",
   "retentionDays": 30,
   "snapshots": [
     {
@@ -290,284 +290,284 @@
     },
     {
       "date": "2026-12-28",
-      "generatedAt": "2026-12-27T23:06:52.638Z",
+      "generatedAt": "2026-12-27T23:37:06.662Z",
       "summary": {
         "total": 45,
-        "ok": 43,
+        "ok": 45,
         "warn": 0,
-        "error": 2,
-        "alerts": 4,
-        "avgResponseMs": 157,
-        "medianResponseMs": 141
+        "error": 0,
+        "alerts": 0,
+        "avgResponseMs": 78,
+        "medianResponseMs": 75
       },
       "sites": {
         "greatmystery": {
-          "level": "ok",
-          "responseMs": 199,
-          "alerts": 0,
-          "status": 200
-        },
-        "morning-revival-today": {
-          "level": "ok",
-          "responseMs": 145,
-          "alerts": 0,
-          "status": 200
-        },
-        "rcvbibletopics": {
-          "level": "error",
-          "responseMs": 113,
-          "alerts": 2,
-          "status": 200
-        },
-        "oneaccord": {
-          "level": "ok",
-          "responseMs": 109,
-          "alerts": 0,
-          "status": 200
-        },
-        "praywall": {
-          "level": "ok",
-          "responseMs": 147,
-          "alerts": 0,
-          "status": 200
-        },
-        "lives-of-faith": {
-          "level": "ok",
-          "responseMs": 138,
-          "alerts": 0,
-          "status": 200
-        },
-        "bible-timemap": {
-          "level": "ok",
-          "responseMs": 81,
-          "alerts": 0,
-          "status": 200
-        },
-        "gospel-tracts-animation": {
-          "level": "ok",
-          "responseMs": 76,
-          "alerts": 0,
-          "status": 200
-        },
-        "album-keeper": {
-          "level": "ok",
-          "responseMs": 108,
-          "alerts": 0,
-          "status": 200
-        },
-        "message-reader": {
-          "level": "ok",
-          "responseMs": 126,
-          "alerts": 0,
-          "status": 200
-        },
-        "line-signup": {
-          "level": "ok",
-          "responseMs": 153,
-          "alerts": 0,
-          "status": 200
-        },
-        "isaiah-hub": {
-          "level": "ok",
-          "responseMs": 141,
-          "alerts": 0,
-          "status": 200
-        },
-        "line-love-letter": {
-          "level": "ok",
-          "responseMs": 96,
-          "alerts": 0,
-          "status": 200
-        },
-        "line-outreach": {
-          "level": "ok",
-          "responseMs": 353,
-          "alerts": 0,
-          "status": 200
-        },
-        "line-link-card": {
-          "level": "ok",
-          "responseMs": 142,
-          "alerts": 0,
-          "status": 200
-        },
-        "fulltime-weekly-report": {
-          "level": "ok",
-          "responseMs": 133,
-          "alerts": 0,
-          "status": 200
-        },
-        "my-church-life": {
-          "level": "ok",
-          "responseMs": 212,
-          "alerts": 0,
-          "status": 200
-        },
-        "hymn-translation": {
-          "level": "ok",
-          "responseMs": 80,
-          "alerts": 0,
-          "status": 200
-        },
-        "interlinear-bible": {
-          "level": "error",
-          "responseMs": 160,
-          "alerts": 2,
-          "status": 200
-        },
-        "tslinterpreter": {
           "level": "ok",
           "responseMs": 123,
           "alerts": 0,
           "status": 200
         },
-        "line-calendar": {
+        "morning-revival-today": {
           "level": "ok",
-          "responseMs": 207,
+          "responseMs": 85,
           "alerts": 0,
           "status": 200
         },
-        "line-read-together": {
+        "rcvbibletopics": {
           "level": "ok",
-          "responseMs": 170,
+          "responseMs": 95,
           "alerts": 0,
           "status": 200
         },
-        "curd-honey-bible-journey": {
+        "oneaccord": {
           "level": "ok",
-          "responseMs": 149,
+          "responseMs": 82,
           "alerts": 0,
           "status": 200
         },
-        "pdb-workbench": {
+        "praywall": {
           "level": "ok",
-          "responseMs": 207,
+          "responseMs": 96,
           "alerts": 0,
           "status": 200
         },
-        "2026-twyp-chlife": {
+        "lives-of-faith": {
           "level": "ok",
-          "responseMs": 146,
+          "responseMs": 83,
           "alerts": 0,
           "status": 200
         },
-        "2026-tcchlife-pyramid": {
+        "bible-timemap": {
           "level": "ok",
-          "responseMs": 382,
+          "responseMs": 59,
           "alerts": 0,
           "status": 200
         },
-        "numbered-score-studio": {
+        "gospel-tracts-animation": {
           "level": "ok",
-          "responseMs": 119,
+          "responseMs": 71,
           "alerts": 0,
           "status": 200
         },
-        "ai-quota-dashboard-site": {
+        "album-keeper": {
           "level": "ok",
-          "responseMs": 62,
+          "responseMs": 72,
           "alerts": 0,
           "status": 200
         },
-        "baby-naming-master": {
+        "message-reader": {
           "level": "ok",
-          "responseMs": 134,
+          "responseMs": 77,
           "alerts": 0,
           "status": 200
         },
-        "familytime365": {
+        "line-signup": {
           "level": "ok",
-          "responseMs": 183,
+          "responseMs": 85,
           "alerts": 0,
           "status": 200
         },
-        "full-time-growing": {
+        "isaiah-hub": {
+          "level": "ok",
+          "responseMs": 75,
+          "alerts": 0,
+          "status": 200
+        },
+        "line-love-letter": {
+          "level": "ok",
+          "responseMs": 89,
+          "alerts": 0,
+          "status": 200
+        },
+        "line-outreach": {
           "level": "ok",
           "responseMs": 108,
           "alerts": 0,
           "status": 200
         },
+        "line-link-card": {
+          "level": "ok",
+          "responseMs": 79,
+          "alerts": 0,
+          "status": 200
+        },
+        "fulltime-weekly-report": {
+          "level": "ok",
+          "responseMs": 82,
+          "alerts": 0,
+          "status": 200
+        },
+        "my-church-life": {
+          "level": "ok",
+          "responseMs": 67,
+          "alerts": 0,
+          "status": 200
+        },
+        "hymn-translation": {
+          "level": "ok",
+          "responseMs": 64,
+          "alerts": 0,
+          "status": 200
+        },
+        "interlinear-bible": {
+          "level": "ok",
+          "responseMs": 54,
+          "alerts": 0,
+          "status": 200
+        },
+        "tslinterpreter": {
+          "level": "ok",
+          "responseMs": 71,
+          "alerts": 0,
+          "status": 200
+        },
+        "line-calendar": {
+          "level": "ok",
+          "responseMs": 75,
+          "alerts": 0,
+          "status": 200
+        },
+        "line-read-together": {
+          "level": "ok",
+          "responseMs": 73,
+          "alerts": 0,
+          "status": 200
+        },
+        "curd-honey-bible-journey": {
+          "level": "ok",
+          "responseMs": 68,
+          "alerts": 0,
+          "status": 200
+        },
+        "pdb-workbench": {
+          "level": "ok",
+          "responseMs": 79,
+          "alerts": 0,
+          "status": 200
+        },
+        "2026-twyp-chlife": {
+          "level": "ok",
+          "responseMs": 90,
+          "alerts": 0,
+          "status": 200
+        },
+        "2026-tcchlife-pyramid": {
+          "level": "ok",
+          "responseMs": 80,
+          "alerts": 0,
+          "status": 200
+        },
+        "numbered-score-studio": {
+          "level": "ok",
+          "responseMs": 72,
+          "alerts": 0,
+          "status": 200
+        },
+        "ai-quota-dashboard-site": {
+          "level": "ok",
+          "responseMs": 83,
+          "alerts": 0,
+          "status": 200
+        },
+        "baby-naming-master": {
+          "level": "ok",
+          "responseMs": 61,
+          "alerts": 0,
+          "status": 200
+        },
+        "familytime365": {
+          "level": "ok",
+          "responseMs": 65,
+          "alerts": 0,
+          "status": 200
+        },
+        "full-time-growing": {
+          "level": "ok",
+          "responseMs": 71,
+          "alerts": 0,
+          "status": 200
+        },
         "heybiblos": {
           "level": "ok",
-          "responseMs": 283,
+          "responseMs": 65,
           "alerts": 0,
           "status": 200
         },
         "ar-cam": {
           "level": "ok",
-          "responseMs": 88,
+          "responseMs": 64,
           "alerts": 0,
           "status": 200
         },
         "muse-agora": {
           "level": "ok",
-          "responseMs": 190,
+          "responseMs": 117,
           "alerts": 0,
           "status": 200
         },
         "meet-face-book": {
           "level": "ok",
-          "responseMs": 116,
+          "responseMs": 60,
           "alerts": 0,
           "status": 200
         },
         "propaoverseas": {
           "level": "ok",
-          "responseMs": 191,
+          "responseMs": 71,
           "alerts": 0,
           "status": 200
         },
         "green-pasture": {
           "level": "ok",
-          "responseMs": 149,
+          "responseMs": 81,
           "alerts": 0,
           "status": 200
         },
         "taichung-halls-2026": {
           "level": "ok",
-          "responseMs": 135,
+          "responseMs": 84,
           "alerts": 0,
           "status": 200
         },
         "taiwan-life-time-machine": {
           "level": "ok",
-          "responseMs": 172,
+          "responseMs": 106,
           "alerts": 0,
           "status": 200
         },
         "lsmoutlineindex": {
           "level": "ok",
-          "responseMs": 131,
+          "responseMs": 60,
           "alerts": 0,
           "status": 200
         },
         "chlife-stat": {
           "level": "ok",
-          "responseMs": 136,
+          "responseMs": 64,
           "alerts": 0,
           "status": 200
         },
         "green-pasture-hymns1": {
           "level": "ok",
-          "responseMs": 291,
+          "responseMs": 61,
           "alerts": 0,
           "status": 200
         },
         "green-pasture-hymns2": {
           "level": "ok",
-          "responseMs": 128,
+          "responseMs": 77,
           "alerts": 0,
           "status": 200
         },
         "green-pasture-hymns3": {
           "level": "ok",
-          "responseMs": 133,
+          "responseMs": 100,
           "alerts": 0,
           "status": 200
         },
         "green-pasture-hymns4": {
           "level": "ok",
-          "responseMs": 219,
+          "responseMs": 68,
           "alerts": 0,
           "status": 200
         }
