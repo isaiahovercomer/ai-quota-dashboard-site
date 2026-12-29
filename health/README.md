@@ -41,4 +41,4 @@ node --test
 
 ## 排程行為
 
-排程每天台北時間 05:17 執行，也可手動觸發。巡檢以前一次儲存庫裏的 `health/status.json` 為比較基準，並將摘要寫入執行摘要。只有在 main 上由排程或手動觸發時，才會將 `health/status.json` 與 `health/history.json` 提交並推送回 main；不再使用 Artifact。若更新衝突或推送失敗，會略過該次更新。
+排程每天台北時間 05:17 執行，也可手動觸發。巡檢以前一次儲存庫裏的 `health/status.json` 為比較基準，並將摘要寫入執行摘要。只有在 main 上由排程或手動觸發時，才會將 `health/status.json` 與 `health/history.json` 提交並推送回 main；不再使用 Artifact。若更新衝突或推送失敗，會略過該次更新及部署。成功推送或資料沒有變動時，會在同一個 workflow 部署最新 main；部署前會檢查 Cloudflare 的兩個 repository secrets，缺少時會在執行摘要提醒並略過。一般 main 推送也會先測試再部署；兩種部署共用鎖，並以最新 main 的提交打包所有已追蹤檔案。

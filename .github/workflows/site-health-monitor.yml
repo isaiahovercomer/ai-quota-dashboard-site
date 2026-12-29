@@ -17,6 +17,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      deploy_ready: ${{ steps.update.outputs.deploy_ready }}
     steps:
       - name: 取出程式碼
         uses: actions/checkout@v4
@@ -37,6 +39,7 @@ jobs:
             cat health/summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: 更新 main 巡檢紀錄
+        id: update
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
           git config user.name 'github-actions[bot]'
@@ -44,6 +47,7 @@ jobs:
           git add health/status.json health/history.json
           if git diff --cached --quiet; then
             echo '巡檢紀錄沒有變動。'
+            echo 'deploy_ready=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m '更新健康巡檢紀錄 [skip ci]'
@@ -59,5 +63,56 @@ jobs:
               echo '重試更新發生衝突，略過推送。'
               exit 0
             fi
-            git push origin HEAD:main || echo '推送失敗，略過本次更新。'
+            if ! git push origin HEAD:main; then
+              echo '推送失敗，略過本次更新及部署。'
+              exit 0
+            fi
           fi
+          echo 'deploy_ready=true' >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.deploy_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    concurrency:
+      group: pages-production-deploy
+      cancel-in-progress: false
+    steps:
+      - name: 取出程式碼
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 檢查部署設定
+        id: secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            message='尚未設定 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID，略過 Cloudflare Pages 部署。'
+            echo "$message"
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: 同步最新 main 並準備部署檔案
+        if: steps.secrets.outputs.ready == 'true'
+        id: prepare
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          mkdir -p "$RUNNER_TEMP/pages-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/pages-site"
+          echo "commit_hash=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 部署 Cloudflare Pages
+        if: steps.secrets.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ runner.temp }}/pages-site --project-name=ai-quota-dashboard-site --branch=main --commit-hash=${{ steps.prepare.outputs.commit_hash }}

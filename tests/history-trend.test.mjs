@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { emptyHistory, normalizeHistory, updateHistory, validateHistory, taipeiDate, readHistory } from '../scripts/site-health-check.mjs';
 
@@ -28,7 +29,7 @@ test('台北日期、每日覆蓋及保留期限', () => {
 });
 
 test('缺少或損毀的歷史檔初始化', async () => {
-  const dir = await mkdtemp('/tmp/codex-health-v2/history-test-');
+  const dir = await mkdtemp(path.join(tmpdir(), 'history-test-'));
   try {
     const file = path.join(dir, 'history.json');
     assert.deepEqual(await readHistory(file), emptyHistory());
@@ -50,7 +51,7 @@ test('趨勢座標在範圍內且數值有限', () => {
 
 test('巡檢主程式寫入歷史檔並可停用', async () => {
   const { main } = await import('../scripts/site-health-check.mjs');
-  const dir = await mkdtemp('/tmp/codex-health-v2/main-test-');
+  const dir = await mkdtemp(path.join(tmpdir(), 'main-test-'));
   const originalFetch = globalThis.fetch;
   try {
     globalThis.fetch = async (url) => new Response(String(url).endsWith('/') ? '<html></html>' : 'missing', { status: String(url).endsWith('/') ? 200 : 404 });
