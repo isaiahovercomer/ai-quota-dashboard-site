@@ -1,17 +1,32 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T23:37:06.662Z",
-  "previousGeneratedAt": "2026-12-27T23:06:52.638Z",
+  "generatedAt": "2026-12-29T03:45:50.711Z",
+  "previousGeneratedAt": "2026-12-27T23:37:06.662Z",
   "summary": {
     "total": 45,
-    "ok": 45,
-    "warn": 0,
+    "ok": 43,
+    "warn": 2,
     "error": 0,
-    "alerts": 0,
-    "avgResponseMs": 78,
-    "medianResponseMs": 75
+    "alerts": 2,
+    "avgResponseMs": 289,
+    "medianResponseMs": 226
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "siteId": "line-calendar",
+      "name": "LINE 活動行事曆",
+      "severity": "warn",
+      "type": "latency_regression",
+      "message": "回應時間由 75 ms 增加到 684 ms"
+    },
+    {
+      "siteId": "green-pasture-hymns1",
+      "name": "青草地上 詩歌 1",
+      "severity": "warn",
+      "type": "latency_regression",
+      "message": "回應時間由 61 ms 增加到 620 ms"
+    }
+  ],
   "sites": [
     {
       "id": "greatmystery",
@@ -28,7 +43,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 123,
+      "responseMs": 246,
       "finalUrl": "https://greatmystery.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -44,11 +59,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 199,
+        "responseMs": 123,
         "serviceWorkerVersion": "mf-v0.5.0"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.555Z"
+      "checkedAt": "2026-12-29T03:45:46.762Z"
     },
     {
       "id": "morning-revival-today",
@@ -65,7 +80,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 85,
+      "responseMs": 250,
       "finalUrl": "https://morning-revival-today.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -81,11 +96,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 145,
+        "responseMs": 85,
         "serviceWorkerVersion": "3.3.0"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.587Z"
+      "checkedAt": "2026-12-29T03:45:46.832Z"
     },
     {
       "id": "rcvbibletopics",
@@ -102,7 +117,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 95,
+      "responseMs": 273,
       "finalUrl": "https://rcvbibletopics.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -114,21 +129,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "0.7.0"
+        "version": "0.8.0"
       },
       "previous": {
         "status": 200,
-        "responseMs": 113,
-        "serviceWorkerVersion": "0.2.2"
+        "responseMs": 95,
+        "serviceWorkerVersion": "0.7.0"
       },
       "issues": [
         {
           "severity": "info",
           "type": "sw_version_changed",
-          "message": "Service Worker 版本由 0.2.2 變為 0.7.0"
+          "message": "Service Worker 版本由 0.7.0 變為 0.8.0"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:05.588Z"
+      "checkedAt": "2026-12-29T03:45:46.834Z"
     },
     {
       "id": "oneaccord",
@@ -145,7 +160,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 82,
+      "responseMs": 374,
       "finalUrl": "https://oneaccord.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -161,11 +176,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 109,
+        "responseMs": 82,
         "serviceWorkerVersion": "tongsheng-1.1.0"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.589Z"
+      "checkedAt": "2026-12-29T03:45:46.835Z"
     },
     {
       "id": "praywall",
@@ -182,7 +197,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 96,
+      "responseMs": 200,
       "finalUrl": "https://praywall.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -198,11 +213,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 147,
+        "responseMs": 96,
         "serviceWorkerVersion": "prayer-wall-v1.21.3"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.590Z"
+      "checkedAt": "2026-12-29T03:45:46.836Z"
     },
     {
       "id": "lives-of-faith",
@@ -219,7 +234,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 83,
+      "responseMs": 226,
       "finalUrl": "https://isaiahovercomer.github.io/lives-of-faith/",
       "headers": {
         "content-security-policy": false,
@@ -235,7 +250,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 138,
+        "responseMs": 83,
         "serviceWorkerVersion": "lives-of-faith-v11.5.1"
       },
       "issues": [
@@ -245,7 +260,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:05.591Z"
+      "checkedAt": "2026-12-29T03:45:46.838Z"
     },
     {
       "id": "bible-timemap",
@@ -262,7 +277,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 59,
+      "responseMs": 172,
       "finalUrl": "https://bible-timemap.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -274,15 +289,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "ba-2.4.0"
+        "version": "ba-2.9.0"
       },
       "previous": {
         "status": 200,
-        "responseMs": 81,
+        "responseMs": 59,
         "serviceWorkerVersion": "ba-2.4.0"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.701Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 ba-2.4.0 變為 ba-2.9.0"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:47.113Z"
     },
     {
       "id": "gospel-tracts-animation",
@@ -299,7 +320,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 71,
+      "responseMs": 402,
       "finalUrl": "https://gospel-tracts-animation.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -315,11 +336,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 76,
+        "responseMs": 71,
         "serviceWorkerVersion": "gospel-tracts-v1.1.2"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.703Z"
+      "checkedAt": "2026-12-29T03:45:47.153Z"
     },
     {
       "id": "album-keeper",
@@ -336,7 +357,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 72,
+      "responseMs": 83,
       "finalUrl": "https://album-keeper.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -348,15 +369,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "album-keeper-v3.4.2-account-link-audit"
+        "version": "album-keeper-v3.5.1-brand"
       },
       "previous": {
         "status": 200,
-        "responseMs": 108,
+        "responseMs": 72,
         "serviceWorkerVersion": "album-keeper-v3.4.2-account-link-audit"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.719Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 album-keeper-v3.4.2-account-link-audit 變為 album-keeper-v3.5.1-brand"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:47.199Z"
     },
     {
       "id": "message-reader",
@@ -373,7 +400,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 77,
+      "responseMs": 425,
       "finalUrl": "https://message-reader.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -389,11 +416,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 126,
+        "responseMs": 77,
         "serviceWorkerVersion": "0.14.1"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.722Z"
+      "checkedAt": "2026-12-29T03:45:47.210Z"
     },
     {
       "id": "line-signup",
@@ -410,7 +437,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 85,
+      "responseMs": 178,
       "finalUrl": "https://line-signup.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -426,11 +453,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 153,
+        "responseMs": 85,
         "serviceWorkerVersion": "signup-v1.70.3"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.781Z"
+      "checkedAt": "2026-12-29T03:45:47.284Z"
     },
     {
       "id": "isaiah-hub",
@@ -447,7 +474,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 75,
+      "responseMs": 111,
       "finalUrl": "https://isaiah-hub.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -463,11 +490,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 141,
+        "responseMs": 75,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.785Z"
+      "checkedAt": "2026-12-29T03:45:47.305Z"
     },
     {
       "id": "line-love-letter",
@@ -484,7 +511,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 89,
+      "responseMs": 224,
       "finalUrl": "https://line-love-letter.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -500,11 +527,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 96,
+        "responseMs": 89,
         "serviceWorkerVersion": "loveletter-v1.31.2"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.809Z"
+      "checkedAt": "2026-12-29T03:45:47.324Z"
     },
     {
       "id": "line-outreach",
@@ -521,7 +548,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 108,
+      "responseMs": 544,
       "finalUrl": "https://line-outreach.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -537,11 +564,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 353,
+        "responseMs": 108,
         "serviceWorkerVersion": "outreach-v1.47.0"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.815Z"
+      "checkedAt": "2026-12-29T03:45:47.531Z"
     },
     {
       "id": "line-link-card",
@@ -558,7 +585,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 79,
+      "responseMs": 191,
       "finalUrl": "https://line-link-card.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -574,11 +601,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 142,
+        "responseMs": 79,
         "serviceWorkerVersion": "linkcard-v1.10.2"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.817Z"
+      "checkedAt": "2026-12-29T03:45:47.551Z"
     },
     {
       "id": "fulltime-weekly-report",
@@ -595,7 +622,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 82,
+      "responseMs": 169,
       "finalUrl": "https://fulltime-weekly-report.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -611,11 +638,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 133,
+        "responseMs": 82,
         "serviceWorkerVersion": "report-v1.23.5"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.819Z"
+      "checkedAt": "2026-12-29T03:45:47.579Z"
     },
     {
       "id": "my-church-life",
@@ -632,7 +659,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 67,
+      "responseMs": 381,
       "finalUrl": "https://my-church-life.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -648,11 +675,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 212,
+        "responseMs": 67,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.880Z"
+      "checkedAt": "2026-12-29T03:45:47.669Z"
     },
     {
       "id": "hymn-translation",
@@ -669,7 +696,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 64,
+      "responseMs": 217,
       "finalUrl": "https://hymn-translation.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -685,11 +712,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 80,
+        "responseMs": 64,
         "serviceWorkerVersion": "2.19.10"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.909Z"
+      "checkedAt": "2026-12-29T03:45:47.687Z"
     },
     {
       "id": "interlinear-bible",
@@ -706,7 +733,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 54,
+      "responseMs": 131,
       "finalUrl": "https://interlinear-bible-bcq.pages.dev/app/",
       "headers": {
         "content-security-policy": true,
@@ -718,15 +745,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/app/sw.js",
-        "version": "0.8.2"
+        "version": "0.8.3"
       },
       "previous": {
         "status": 200,
-        "responseMs": 160,
+        "responseMs": 54,
         "serviceWorkerVersion": "0.8.2"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.918Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 0.8.2 變為 0.8.3"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:47.750Z"
     },
     {
       "id": "tslinterpreter",
@@ -743,7 +776,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 71,
+      "responseMs": 447,
       "finalUrl": "https://tslinterpreter.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -759,11 +792,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 123,
+        "responseMs": 71,
         "serviceWorkerVersion": "tsl-v0.20.8-lang3"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.920Z"
+      "checkedAt": "2026-12-29T03:45:47.832Z"
     },
     {
       "id": "line-calendar",
@@ -778,9 +811,9 @@
         "currentDeploymentId": "3f715803",
         "note": "回滾點為部署前的正式版本"
       },
-      "level": "ok",
+      "level": "warn",
       "status": 200,
-      "responseMs": 75,
+      "responseMs": 684,
       "finalUrl": "https://line-calendar.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -796,11 +829,17 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 207,
+        "responseMs": 75,
         "serviceWorkerVersion": "linecal-v1.2.0"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.944Z"
+      "issues": [
+        {
+          "severity": "warn",
+          "type": "latency_regression",
+          "message": "回應時間由 75 ms 增加到 684 ms"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:47.869Z"
     },
     {
       "id": "line-read-together",
@@ -817,7 +856,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 73,
+      "responseMs": 132,
       "finalUrl": "https://line-read-together.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -833,11 +872,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 170,
+        "responseMs": 73,
         "serviceWorkerVersion": "readtogether-v1.6.3"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:05.964Z"
+      "checkedAt": "2026-12-29T03:45:48.028Z"
     },
     {
       "id": "curd-honey-bible-journey",
@@ -854,7 +893,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 68,
+      "responseMs": 471,
       "finalUrl": "https://curd-honey-bible-journey.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -870,11 +909,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 149,
+        "responseMs": 68,
         "serviceWorkerVersion": "curd-honey-v1.0.3"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.001Z"
+      "checkedAt": "2026-12-29T03:45:48.038Z"
     },
     {
       "id": "pdb-workbench",
@@ -891,7 +930,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 79,
+      "responseMs": 199,
       "finalUrl": "https://pdb-workbench.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -907,11 +946,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 207,
+        "responseMs": 79,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.006Z"
+      "checkedAt": "2026-12-29T03:45:48.193Z"
     },
     {
       "id": "2026-twyp-chlife",
@@ -928,7 +967,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 90,
+      "responseMs": 186,
       "finalUrl": "https://2026-twyp-chlife.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -944,11 +983,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 146,
+        "responseMs": 90,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.029Z"
+      "checkedAt": "2026-12-29T03:45:48.256Z"
     },
     {
       "id": "2026-tcchlife-pyramid",
@@ -965,7 +1004,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 80,
+      "responseMs": 441,
       "finalUrl": "https://2026-tcchlife-pyramid.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -981,11 +1020,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 382,
+        "responseMs": 80,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.048Z"
+      "checkedAt": "2026-12-29T03:45:48.381Z"
     },
     {
       "id": "numbered-score-studio",
@@ -1002,7 +1041,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 72,
+      "responseMs": 134,
       "finalUrl": "https://numbered-score-studio.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1014,15 +1053,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "255bf191333c"
+        "version": "c83419cebfa7"
       },
       "previous": {
         "status": 200,
-        "responseMs": 119,
+        "responseMs": 72,
         "serviceWorkerVersion": "255bf191333c"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.070Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 255bf191333c 變為 c83419cebfa7"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:48.550Z"
     },
     {
       "id": "ai-quota-dashboard-site",
@@ -1039,7 +1084,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 83,
+      "responseMs": 222,
       "finalUrl": "https://ai-quota-dashboard-site.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1055,11 +1100,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 62,
+        "responseMs": 83,
         "serviceWorkerVersion": null
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.081Z"
+      "checkedAt": "2026-12-29T03:45:48.579Z"
     },
     {
       "id": "baby-naming-master",
@@ -1076,7 +1121,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 61,
+      "responseMs": 276,
       "finalUrl": "https://baby-naming-master.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1092,11 +1137,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 134,
+        "responseMs": 61,
         "serviceWorkerVersion": "bn-v12"
       },
       "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.100Z"
+      "checkedAt": "2026-12-29T03:45:48.657Z"
     },
     {
       "id": "familytime365",
@@ -1113,7 +1158,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 65,
+      "responseMs": 151,
       "finalUrl": "https://familytime365.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1125,15 +1170,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "family-story-365-shell-v39"
+        "version": "family-story-365-shell-v41"
       },
       "previous": {
         "status": 200,
-        "responseMs": 183,
+        "responseMs": 65,
         "serviceWorkerVersion": "family-story-365-shell-v39"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.172Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 family-story-365-shell-v39 變為 family-story-365-shell-v41"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:48.670Z"
     },
     {
       "id": "full-time-growing",
@@ -1150,7 +1201,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 71,
+      "responseMs": 204,
       "finalUrl": "https://full-time-growing.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1162,21 +1213,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "b2db94a18076"
+        "version": "743cc43dc52f"
       },
       "previous": {
         "status": 200,
-        "responseMs": 108,
-        "serviceWorkerVersion": "afe37ad575d4"
+        "responseMs": 71,
+        "serviceWorkerVersion": "b2db94a18076"
       },
       "issues": [
         {
           "severity": "info",
           "type": "sw_version_changed",
-          "message": "Service Worker 版本由 afe37ad575d4 變為 b2db94a18076"
+          "message": "Service Worker 版本由 b2db94a18076 變為 743cc43dc52f"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.186Z"
+      "checkedAt": "2026-12-29T03:45:48.713Z"
     },
     {
       "id": "heybiblos",
@@ -1193,7 +1244,7 @@
       },
       "level": "ok",
       "status": 200,
-      "responseMs": 65,
+      "responseMs": 253,
       "finalUrl": "https://heybiblos.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1205,15 +1256,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "bq-v435"
+        "version": "bq-v436"
       },
       "previous": {
         "status": 200,
-        "responseMs": 283,
+        "responseMs": 65,
         "serviceWorkerVersion": "bq-v435"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.198Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 bq-v435 變為 bq-v436"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:48.840Z"
     },
     {
       "id": "ar-cam",
@@ -1226,7 +1283,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 64,
+      "responseMs": 108,
       "finalUrl": "https://ar-cam.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1238,11 +1295,11 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "1.6.0"
+        "version": "1.7.0"
       },
       "previous": {
         "status": 200,
-        "responseMs": 88,
+        "responseMs": 64,
         "serviceWorkerVersion": "1.6.0"
       },
       "issues": [
@@ -1250,9 +1307,14 @@
           "severity": "info",
           "type": "header_notice",
           "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 1.6.0 變為 1.7.0"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.211Z"
+      "checkedAt": "2026-12-29T03:45:48.910Z"
     },
     {
       "id": "muse-agora",
@@ -1265,7 +1327,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 117,
+      "responseMs": 552,
       "finalUrl": "https://muse-agora.pages.dev/",
       "headers": {
         "content-security-policy": true,
@@ -1277,15 +1339,21 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "778a1944692b"
+        "version": "a47cf083e0d1"
       },
       "previous": {
         "status": 200,
-        "responseMs": 190,
+        "responseMs": 117,
         "serviceWorkerVersion": "778a1944692b"
       },
-      "issues": [],
-      "checkedAt": "2026-12-27T23:37:06.230Z"
+      "issues": [
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 778a1944692b 變為 a47cf083e0d1"
+        }
+      ],
+      "checkedAt": "2026-12-29T03:45:48.939Z"
     },
     {
       "id": "meet-face-book",
@@ -1298,7 +1366,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 60,
+      "responseMs": 349,
       "finalUrl": "https://meet-face-book.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1310,11 +1378,11 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "996da5f769dd"
+        "version": "165590845edc"
       },
       "previous": {
         "status": 200,
-        "responseMs": 116,
+        "responseMs": 60,
         "serviceWorkerVersion": "996da5f769dd"
       },
       "issues": [
@@ -1327,9 +1395,14 @@
           "severity": "info",
           "type": "header_notice",
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 996da5f769dd 變為 165590845edc"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.241Z"
+      "checkedAt": "2026-12-29T03:45:48.941Z"
     },
     {
       "id": "propaoverseas",
@@ -1342,7 +1415,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 71,
+      "responseMs": 331,
       "finalUrl": "https://propaoverseas.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1354,11 +1427,11 @@
       "serviceWorker": {
         "present": true,
         "path": "/sw.js",
-        "version": "global-prayer-globe-v2.1.7"
+        "version": "global-prayer-globe-v2.3.0"
       },
       "previous": {
         "status": 200,
-        "responseMs": 191,
+        "responseMs": 71,
         "serviceWorkerVersion": "global-prayer-globe-v2.1.7"
       },
       "issues": [
@@ -1366,9 +1439,14 @@
           "severity": "info",
           "type": "header_notice",
           "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "info",
+          "type": "sw_version_changed",
+          "message": "Service Worker 版本由 global-prayer-globe-v2.1.7 變為 global-prayer-globe-v2.3.0"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.259Z"
+      "checkedAt": "2026-12-29T03:45:49.021Z"
     },
     {
       "id": "green-pasture",
@@ -1381,7 +1459,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 81,
+      "responseMs": 214,
       "finalUrl": "https://green-pasture.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1397,7 +1475,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 149,
+        "responseMs": 81,
         "serviceWorkerVersion": "gp-v0.15.1"
       },
       "issues": [
@@ -1412,7 +1490,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.308Z"
+      "checkedAt": "2026-12-29T03:45:49.078Z"
     },
     {
       "id": "taichung-halls-2026",
@@ -1425,7 +1503,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 84,
+      "responseMs": 171,
       "finalUrl": "https://taichung-halls-2026.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1441,7 +1519,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 135,
+        "responseMs": 84,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1456,7 +1534,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.339Z"
+      "checkedAt": "2026-12-29T03:45:49.161Z"
     },
     {
       "id": "taiwan-life-time-machine",
@@ -1469,7 +1547,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 106,
+      "responseMs": 266,
       "finalUrl": "https://taiwan-life-time-machine.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1485,7 +1563,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 172,
+        "responseMs": 106,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1500,7 +1578,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.342Z"
+      "checkedAt": "2026-12-29T03:45:49.167Z"
     },
     {
       "id": "lsmoutlineindex",
@@ -1513,7 +1591,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 60,
+      "responseMs": 182,
       "finalUrl": "https://lsmoutlineindex.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1529,7 +1607,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 131,
+        "responseMs": 60,
         "serviceWorkerVersion": "lsm-v277"
       },
       "issues": [
@@ -1544,7 +1622,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.371Z"
+      "checkedAt": "2026-12-29T03:45:49.397Z"
     },
     {
       "id": "chlife-stat",
@@ -1557,11 +1635,11 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 64,
+      "responseMs": 154,
       "finalUrl": "https://chlife-stat.pages.dev/",
       "headers": {
-        "content-security-policy": false,
-        "x-frame-options": false,
+        "content-security-policy": true,
+        "x-frame-options": true,
         "x-content-type-options": true,
         "referrer-policy": true
       },
@@ -1573,22 +1651,11 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 136,
+        "responseMs": 64,
         "serviceWorkerVersion": null
       },
-      "issues": [
-        {
-          "severity": "info",
-          "type": "header_notice",
-          "message": "尚未設定 CSP（此站未列入本輪優化，列為提醒）"
-        },
-        {
-          "severity": "info",
-          "type": "header_notice",
-          "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
-        }
-      ],
-      "checkedAt": "2026-12-27T23:37:06.397Z"
+      "issues": [],
+      "checkedAt": "2026-12-29T03:45:49.524Z"
     },
     {
       "id": "green-pasture-hymns1",
@@ -1599,9 +1666,9 @@
       "repo": null,
       "optimized": false,
       "rollback": null,
-      "level": "ok",
+      "level": "warn",
       "status": 200,
-      "responseMs": 61,
+      "responseMs": 620,
       "finalUrl": "https://green-pasture-hymns1.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1617,7 +1684,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 291,
+        "responseMs": 61,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1630,9 +1697,14 @@
           "severity": "info",
           "type": "header_notice",
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
+        },
+        {
+          "severity": "warn",
+          "type": "latency_regression",
+          "message": "回應時間由 61 ms 增加到 620 ms"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.427Z"
+      "checkedAt": "2026-12-29T03:45:49.539Z"
     },
     {
       "id": "green-pasture-hymns2",
@@ -1645,7 +1717,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 77,
+      "responseMs": 574,
       "finalUrl": "https://green-pasture-hymns2.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1661,7 +1733,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 128,
+        "responseMs": 77,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1676,7 +1748,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.454Z"
+      "checkedAt": "2026-12-29T03:45:49.547Z"
     },
     {
       "id": "green-pasture-hymns3",
@@ -1689,7 +1761,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 100,
+      "responseMs": 438,
       "finalUrl": "https://green-pasture-hymns3.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1705,7 +1777,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 133,
+        "responseMs": 100,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1720,7 +1792,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.493Z"
+      "checkedAt": "2026-12-29T03:45:49.629Z"
     },
     {
       "id": "green-pasture-hymns4",
@@ -1733,7 +1805,7 @@
       "rollback": null,
       "level": "ok",
       "status": 200,
-      "responseMs": 68,
+      "responseMs": 429,
       "finalUrl": "https://green-pasture-hymns4.pages.dev/",
       "headers": {
         "content-security-policy": false,
@@ -1749,7 +1821,7 @@
       },
       "previous": {
         "status": 200,
-        "responseMs": 219,
+        "responseMs": 68,
         "serviceWorkerVersion": null
       },
       "issues": [
@@ -1764,7 +1836,7 @@
           "message": "尚未設定 X-Frame-Options（此站未列入本輪優化，列為提醒）"
         }
       ],
-      "checkedAt": "2026-12-27T23:37:06.528Z"
+      "checkedAt": "2026-12-29T03:45:49.677Z"
     }
   ]
 }
